@@ -2,16 +2,20 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Chip } from '@/components/ui/Chip';
 import { TextField } from '@/components/ui/TextField';
 import { colors, fontSize, radius, spacing } from '@/constants/theme';
 import { useStudentAttendance } from '@/hooks/useAttendance';
-import { useCreateProgressCheckin } from '@/hooks/useProfiles';
-import { ProgressCheckin, ProgressScoreKey, ProgressScores } from '@/types';
+import { useCreateCriterion, useCreateProgressCheckin, useCriteria } from '@/hooks/useProfiles';
+import { AssessmentCriterion, CriterionGroup, ProgressCheckin, ProgressScoreKey, ProgressScores } from '@/types';
 import { formatDate } from '@/utils/format';
 import { maskDate, parseBrDate } from '@/utils/masks';
 
+export const MAX_SCORE = 10;
+const SCALE = Array.from({ length: MAX_SCORE }, (_, i) => i + 1);
+
 // Colunas do "Fighter Progress & Stats" (Boxing Kids Group Classes), na mesma ordem.
-export const PROGRESS_SKILLS: { key: ProgressScoreKey; label: string; group: 'technique' | 'physical' }[] = [
+export const PROGRESS_SKILLS: { key: ProgressScoreKey; label: string; group: CriterionGroup }[] = [
   { key: 'stanceGuard', label: 'Base e guarda', group: 'technique' },
   { key: 'footwork', label: 'Deslocamento', group: 'technique' },
   { key: 'jab', label: 'Jab', group: 'technique' },
@@ -24,21 +28,48 @@ export const PROGRESS_SKILLS: { key: ProgressScoreKey; label: string; group: 'te
   { key: 'endurance', label: 'Resistência', group: 'physical' },
 ];
 
-const GROUPS = [
+export const CRITERION_GROUPS: { key: CriterionGroup; label: string }[] = [
   { key: 'technique', label: 'Técnica' },
   { key: 'physical', label: 'Físico' },
-] as const;
+  { key: 'behavior', label: 'Comportamento' },
+];
 
-// Escala simples de técnica da página do Notion.
-export const SCORE_LEVELS: Record<number, { name: string; description: string }> = {
-  1: { name: 'Aprendendo', description: 'Precisa de lembretes e demonstrações frequentes.' },
-  2: { name: 'Desenvolvendo', description: 'Executa medianamente o fundamento.' },
-  3: { name: 'Praticando', description: 'Executa corretamente o fundamento/técnica, mas precisa desenvolver a prática.' },
-  4: { name: 'Consistente', description: 'Executa corretamente fundamento/técnica e prática, mas pode melhorar.' },
-  5: { name: 'Forte', description: 'Perfeito.' },
+// Escala da página do Notion, esticada para 1–10: cada nível ocupa duas notas.
+const SCORE_BANDS = [
+  { min: 1, max: 2, name: 'Aprendendo', description: 'Precisa de lembretes e demonstrações frequentes.' },
+  { min: 3, max: 4, name: 'Desenvolvendo', description: 'Executa medianamente o fundamento.' },
+  { min: 5, max: 6, name: 'Praticando', description: 'Executa corretamente o fundamento/técnica, mas precisa desenvolver a prática.' },
+  { min: 7, max: 8, name: 'Consistente', description: 'Executa corretamente fundamento/técnica e prática, mas pode melhorar.' },
+  { min: 9, max: 10, name: 'Forte', description: 'Domina o fundamento; 10 é perfeito.' },
+];
+
+export function scoreLevel(score: number): string {
+  return SCORE_BANDS.find((b) => score >= b.min && score <= b.max)?.name ?? '';
+}
+
+/** Uma linha avaliável: critério fixo (coluna própria) ou criado pela academia (em customScores). */
+interface Row {
+  id: string;
+  label: string;
+  group: CriterionGroup;
+  value: (scores: ProgressScores) => number | null;
+}
+
+function buildRows(criteria: AssessmentCriterion[]): Row[] {
+  const fixed: Row[] = PROGRESS_SKILLS.map((s) => ({ id: s.key, label: s.label, group: s.group, value: (c) => c[s.key] }));
+  const custom: Row[] = criteria.map((c) => ({
+    id: c.id,
+    label: c.name,
+    group: c.category,
+    value: (scores) => scores.customScores?.[c.id] ?? null,
+  }));
+  return [...fixed, ...custom];
+}
+
+const EMPTY_SCORES: ProgressScores = {
+  ...(Object.fromEntries(PROGRESS_SKILLS.map((s) => [s.key, null])) as Record<ProgressScoreKey, null>),
+  customScores: {},
 };
-
-const EMPTY_SCORES = Object.fromEntries(PROGRESS_SKILLS.map((s) => [s.key, null])) as ProgressScores;
 
 function todayBr(): string {
   const d = new Date();
@@ -46,9 +77,12 @@ function todayBr(): string {
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 }
 
-/** Média das notas preenchidas, ou null se nenhuma foi dada. */
+/** Média das notas preenchidas (fixas e da academia), ou null se nenhuma foi dada. */
 export function averageScore(checkin: ProgressScores): number | null {
-  const values = PROGRESS_SKILLS.map((s) => checkin[s.key]).filter((v): v is number => v != null);
+  const values = [
+    ...PROGRESS_SKILLS.map((s) => checkin[s.key]),
+    ...Object.values(checkin.customScores ?? {}),
+  ].filter((v): v is number => v != null);
   if (values.length === 0) return null;
   return values.reduce((a, b) => a + b, 0) / values.length;
 }
@@ -56,7 +90,7 @@ export function averageScore(checkin: ProgressScores): number | null {
 function ScoreBar({ value }: { value: number | null }) {
   return (
     <View style={styles.bar}>
-      {[1, 2, 3, 4, 5].map((n) => (
+      {SCALE.map((n) => (
         <View key={n} style={[styles.barSegment, value != null && n <= value && styles.barSegmentFilled]} />
       ))}
     </View>
@@ -75,6 +109,12 @@ function Delta({ current, previous }: { current: number | null; previous: number
 
 /** Uma avaliação datada; com `previous`, mostra quanto cada nota subiu ou desceu. */
 export function ProgressCheckinCard({ checkin, previous }: { checkin: ProgressCheckin; previous?: ProgressCheckin }) {
+  const { data: criteria } = useCriteria();
+  // Critérios da academia só aparecem se foram avaliados nesta data (inclusive os já arquivados).
+  const rows = useMemo(
+    () => buildRows(criteria ?? []).filter((r) => PROGRESS_SKILLS.some((s) => s.key === r.id) || r.value(checkin) != null),
+    [criteria, checkin]
+  );
   const notes = [
     { label: 'Foco de desenvolvimento', value: checkin.developmentFocus },
     { label: 'Pontos fortes', value: checkin.strengths },
@@ -91,22 +131,26 @@ export function ProgressCheckinCard({ checkin, previous }: { checkin: ProgressCh
         </Text>
       </View>
 
-      {GROUPS.map((group) => (
-        <View key={group.key} style={styles.group}>
-          <Text style={styles.groupLabel}>{group.label}</Text>
-          {PROGRESS_SKILLS.filter((s) => s.group === group.key).map((skill) => {
-            const value = checkin[skill.key];
-            return (
-              <View key={skill.key} style={styles.scoreRow}>
-                <Text style={styles.scoreLabel}>{skill.label}</Text>
-                <ScoreBar value={value} />
-                <Text style={styles.scoreValue}>{value ?? '—'}</Text>
-                <Delta current={value} previous={previous?.[skill.key]} />
-              </View>
-            );
-          })}
-        </View>
-      ))}
+      {CRITERION_GROUPS.map((group) => {
+        const groupRows = rows.filter((r) => r.group === group.key);
+        if (groupRows.length === 0) return null;
+        return (
+          <View key={group.key} style={styles.group}>
+            <Text style={styles.groupLabel}>{group.label}</Text>
+            {groupRows.map((row) => {
+              const value = row.value(checkin);
+              return (
+                <View key={row.id} style={styles.scoreRow}>
+                  <Text style={styles.scoreLabel} numberOfLines={1}>{row.label}</Text>
+                  <ScoreBar value={value} />
+                  <Text style={styles.scoreValue}>{value ?? '—'}</Text>
+                  <Delta current={value} previous={previous ? row.value(previous) : undefined} />
+                </View>
+              );
+            })}
+          </View>
+        );
+      })}
 
       {notes.map((n) => (
         <View key={n.label} style={styles.noteBlock}>
@@ -118,23 +162,79 @@ export function ProgressCheckinCard({ checkin, previous }: { checkin: ProgressCh
   );
 }
 
-function ScorePicker({ value, onChange }: { value: number | null; onChange: (v: number | null) => void }) {
+function ScorePicker({ label, value, onChange }: { label: string; value: number | null; onChange: (v: number | null) => void }) {
   return (
-    <View style={styles.picker}>
-      {[1, 2, 3, 4, 5].map((n) => {
-        const active = value === n;
-        return (
-          <Pressable
-            key={n}
-            accessibilityRole="button"
-            accessibilityLabel={`Nota ${n} — ${SCORE_LEVELS[n].name}`}
-            onPress={() => onChange(active ? null : n)}
-            style={[styles.pickerOption, active && styles.pickerOptionActive]}
-          >
-            <Text style={[styles.pickerText, active && styles.pickerTextActive]}>{n}</Text>
-          </Pressable>
-        );
-      })}
+    <View style={styles.pickerRow}>
+      <View style={styles.pickerHead}>
+        <Text style={styles.scoreLabel} numberOfLines={1}>{label}</Text>
+        <Text style={styles.pickerLevel}>{value ? `${value} · ${scoreLevel(value)}` : 'Não avaliado'}</Text>
+      </View>
+      <View style={styles.picker}>
+        {SCALE.map((n) => {
+          const active = value === n;
+          return (
+            <Pressable
+              key={n}
+              accessibilityRole="button"
+              accessibilityLabel={`${label}: nota ${n}, ${scoreLevel(n)}`}
+              onPress={() => onChange(active ? null : n)}
+              style={[styles.pickerOption, active && styles.pickerOptionActive]}
+            >
+              <Text style={[styles.pickerText, active && styles.pickerTextActive]}>{n}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** Cria um critério da academia sem sair da avaliação; ele já entra no formulário. */
+function NewCriterionInline() {
+  const create = useCreateCriterion();
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [group, setGroup] = useState<CriterionGroup>('technique');
+  const [error, setError] = useState('');
+
+  if (!open) {
+    return (
+      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" style={styles.addLink} hitSlop={6}>
+        <Text style={styles.addLinkText}>+ Criar outro critério</Text>
+      </Pressable>
+    );
+  }
+
+  async function handleCreate() {
+    setError('');
+    if (name.trim().length < 2) {
+      setError('Dê um nome ao critério.');
+      return;
+    }
+    try {
+      await create.mutateAsync({ name: name.trim(), category: group });
+      setName('');
+      setOpen(false);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Não foi possível criar o critério.');
+    }
+  }
+
+  return (
+    <View style={styles.newCriterion}>
+      <Text style={styles.groupLabel}>Novo critério da academia</Text>
+      <TextField label="Nome" value={name} onChangeText={setName} placeholder="Ex.: Disciplina, Esquiva, Pular corda" maxLength={60} />
+      <View style={styles.chips}>
+        {CRITERION_GROUPS.map((g) => (
+          <Chip key={g.key} label={g.label} active={group === g.key} onPress={() => setGroup(g.key)} />
+        ))}
+      </View>
+      <Text style={styles.legendHint}>Fica disponível para todas as avaliações da academia.</Text>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <View style={styles.actions}>
+        <Button label="Cancelar" variant="secondary" onPress={() => { setOpen(false); setError(''); }} style={styles.flex1} />
+        <Button label="Criar critério" onPress={handleCreate} loading={create.isPending} style={styles.flex1} />
+      </View>
     </View>
   );
 }
@@ -142,6 +242,7 @@ function ScorePicker({ value, onChange }: { value: number | null; onChange: (v: 
 export function ProgressCheckinForm({ studentId, onClose }: { studentId: string; onClose: () => void }) {
   const create = useCreateProgressCheckin(studentId);
   const { data: attendance } = useStudentAttendance(studentId);
+  const { data: criteria } = useCriteria();
 
   const [date, setDate] = useState(todayBr);
   const [frequency, setFrequency] = useState('');
@@ -150,6 +251,19 @@ export function ProgressCheckinForm({ studentId, onClose }: { studentId: string;
   const [strengths, setStrengths] = useState('');
   const [weaknesses, setWeaknesses] = useState('');
   const [error, setError] = useState('');
+
+  const activeCriteria = useMemo(() => (criteria ?? []).filter((c) => c.isActive), [criteria]);
+  const rows = useMemo(() => buildRows(activeCriteria), [activeCriteria]);
+
+  function setScore(row: Row, value: number | null) {
+    setScores((prev) => {
+      if (PROGRESS_SKILLS.some((s) => s.key === row.id)) return { ...prev, [row.id]: value };
+      const customScores = { ...prev.customScores };
+      if (value == null) delete customScores[row.id];
+      else customScores[row.id] = value;
+      return { ...prev, customScores };
+    });
+  }
 
   // Sugestão para o campo Frequência: presenças registradas nos 30 dias até a data da avaliação.
   const attendanceSuggestion = useMemo(() => {
@@ -171,14 +285,28 @@ export function ProgressCheckinForm({ studentId, onClose }: { studentId: string;
       setError('Informe uma data de avaliação válida (DD/MM/AAAA), que não esteja no futuro.');
       return;
     }
+    // Só envia notas de critérios ainda ativos (um pode ter sido arquivado com o formulário aberto).
+    const activeIds = new Set(activeCriteria.map((c) => c.id));
+    const customScores = Object.fromEntries(Object.entries(scores.customScores).filter(([id]) => activeIds.has(id)));
     const hasContent =
-      PROGRESS_SKILLS.some((s) => scores[s.key] != null) || developmentFocus.trim() || strengths.trim() || weaknesses.trim();
+      rows.some((r) => r.value({ ...scores, customScores }) != null) ||
+      developmentFocus.trim() ||
+      strengths.trim() ||
+      weaknesses.trim();
     if (!hasContent) {
       setError('Dê nota a pelo menos um item ou escreva uma observação.');
       return;
     }
     try {
-      await create.mutateAsync({ checkinDate, frequency: frequency.trim(), ...scores, developmentFocus, strengths, weaknesses });
+      await create.mutateAsync({
+        checkinDate,
+        frequency: frequency.trim(),
+        ...scores,
+        customScores,
+        developmentFocus,
+        strengths,
+        weaknesses,
+      });
       onClose();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Não foi possível salvar a avaliação.');
@@ -206,32 +334,28 @@ export function ProgressCheckinForm({ studentId, onClose }: { studentId: string;
       ) : null}
 
       <View style={styles.legend}>
-        <Text style={styles.groupLabel}>Escala</Text>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <Text key={n} style={styles.legendText}>
-            <Text style={styles.legendNumber}>{n} — {SCORE_LEVELS[n].name}:</Text> {SCORE_LEVELS[n].description}
+        <Text style={styles.groupLabel}>Escala de 1 a 10</Text>
+        {SCORE_BANDS.map((b) => (
+          <Text key={b.min} style={styles.legendText}>
+            <Text style={styles.legendNumber}>{b.min}–{b.max} {b.name}:</Text> {b.description}
           </Text>
         ))}
         <Text style={styles.legendHint}>Toque de novo na nota para deixar o item sem avaliação.</Text>
       </View>
 
-      {GROUPS.map((group) => (
-        <View key={group.key} style={styles.group}>
-          <Text style={styles.groupLabel}>{group.label}</Text>
-          {PROGRESS_SKILLS.filter((s) => s.group === group.key).map((skill) => {
-            const value = scores[skill.key];
-            return (
-              <View key={skill.key} style={styles.pickerRow}>
-                <View style={styles.pickerTexts}>
-                  <Text style={styles.scoreLabel}>{skill.label}</Text>
-                  <Text style={styles.pickerLevel}>{value ? SCORE_LEVELS[value].name : 'Não avaliado'}</Text>
-                </View>
-                <ScorePicker value={value} onChange={(v) => setScores((prev) => ({ ...prev, [skill.key]: v }))} />
-              </View>
-            );
-          })}
-        </View>
-      ))}
+      {CRITERION_GROUPS.map((group) => {
+        const groupRows = rows.filter((r) => r.group === group.key);
+        if (groupRows.length === 0) return null;
+        return (
+          <View key={group.key} style={styles.group}>
+            <Text style={styles.groupLabel}>{group.label}</Text>
+            {groupRows.map((row) => (
+              <ScorePicker key={row.id} label={row.label} value={row.value(scores)} onChange={(v) => setScore(row, v)} />
+            ))}
+          </View>
+        );
+      })}
+      <NewCriterionInline />
 
       <TextField label="Foco de desenvolvimento" value={developmentFocus} onChangeText={setDevelopmentFocus} multiline style={styles.textarea} />
       <TextField label="Pontos fortes" value={strengths} onChangeText={setStrengths} multiline style={styles.textarea} />
@@ -283,10 +407,10 @@ const styles = StyleSheet.create({
   },
   bar: {
     flexDirection: 'row',
-    gap: 3,
+    gap: 2,
   },
   barSegment: {
-    width: 16,
+    width: 8,
     height: 8,
     borderRadius: 2,
     backgroundColor: colors.surfaceAlt,
@@ -298,7 +422,7 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: fontSize.sm,
     fontWeight: '700',
-    width: 14,
+    width: 20,
     textAlign: 'right',
   },
   delta: {
@@ -343,12 +467,12 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   pickerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
+    gap: 6,
   },
-  pickerTexts: {
-    flex: 1,
+  pickerHead: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: spacing.sm,
   },
   pickerLevel: {
     color: colors.textMuted,
@@ -356,10 +480,10 @@ const styles = StyleSheet.create({
   },
   picker: {
     flexDirection: 'row',
-    gap: 4,
+    gap: 3,
   },
   pickerOption: {
-    width: 34,
+    flex: 1,
     height: 34,
     borderRadius: radius.sm,
     alignItems: 'center',
@@ -379,6 +503,26 @@ const styles = StyleSheet.create({
   },
   pickerTextActive: {
     color: colors.white,
+  },
+  addLink: {
+    alignSelf: 'flex-start',
+  },
+  addLinkText: {
+    color: colors.primary,
+    fontSize: fontSize.sm,
+    fontWeight: '700',
+  },
+  newCriterion: {
+    gap: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    padding: spacing.md,
+  },
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
   },
   textarea: {
     minHeight: 60,

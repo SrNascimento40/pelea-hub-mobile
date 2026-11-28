@@ -120,7 +120,7 @@ export interface PhysicalProfile {
   evaluatedByName: string;
 }
 
-/** Notas de 1 a 5 do Fighter Progress & Stats; null = não avaliado nesta data. */
+/** Notas de 1 a 10 dos critérios fixos; null = não avaliado nesta data. */
 export type ProgressScoreKey =
   | 'stanceGuard'
   | 'footwork'
@@ -133,7 +133,21 @@ export type ProgressScoreKey =
   | 'speed'
   | 'endurance';
 
-export type ProgressScores = Record<ProgressScoreKey, number | null>;
+export type ProgressScores = Record<ProgressScoreKey, number | null> & {
+  /** Notas dos critérios criados pela academia: { id do critério: nota }. */
+  customScores: Record<string, number>;
+};
+
+export type CriterionGroup = 'technique' | 'physical' | 'behavior';
+
+export interface AssessmentCriterion {
+  id: string;
+  academyId: string;
+  name: string;
+  category: CriterionGroup;
+  isActive: boolean;
+  createdAt: string;
+}
 
 export interface ProgressCheckin extends ProgressScores {
   id: string;

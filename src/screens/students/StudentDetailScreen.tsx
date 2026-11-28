@@ -78,7 +78,7 @@ export function StudentDetailScreen({ studentId, basePath }: { studentId: string
       <SegmentedControl options={TABS} value={tab} onChange={setTab} />
 
       {tab === 'info' ? <InfoTab studentId={studentId} /> : null}
-      {tab === 'progress' ? <ProgressTab studentId={studentId} /> : null}
+      {tab === 'progress' ? <ProgressTab studentId={studentId} basePath={basePath} /> : null}
       {tab === 'finance' ? <FinanceTab studentId={studentId} studentName={student.fullName} /> : null}
       {tab === 'attendance' ? <AttendanceTab studentId={studentId} isActive={student.status === 'active'} /> : null}
       {tab === 'ranking' ? <RankingTab studentId={studentId} /> : null}
@@ -344,7 +344,8 @@ function RankingTab({ studentId }: { studentId: string }) {
   );
 }
 
-function ProgressTab({ studentId }: { studentId: string }) {
+function ProgressTab({ studentId, basePath }: { studentId: string; basePath: string }) {
+  const router = useRouter();
   const { user } = useAuth();
   const { data: checkins, isLoading, isError, refetch } = useProgressCheckins(studentId);
   const deleteCheckin = useDeleteProgressCheckin(studentId);
@@ -367,6 +368,10 @@ function ProgressTab({ studentId }: { studentId: string }) {
           <Button label="Registrar nova avaliação" onPress={() => setShowForm(true)} fullWidth />
         )
       ) : null}
+      <Pressable onPress={() => router.push(`${basePath}/students/criteria`)} style={styles.criteriaLink} accessibilityRole="link">
+        <Ionicons name="options-outline" size={16} color={colors.primary} />
+        <Text style={styles.criteriaLinkText}>Critérios de avaliação da academia</Text>
+      </Pressable>
 
       {latest ? (
         <ProgressCheckinCard checkin={latest} previous={previous} />
@@ -615,6 +620,17 @@ const styles = StyleSheet.create({
   },
   flex1: {
     flex: 1,
+  },
+  criteriaLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    alignSelf: 'center',
+  },
+  criteriaLinkText: {
+    color: colors.primary,
+    fontSize: fontSize.sm,
+    fontWeight: '600',
   },
   historyItem: {
     gap: spacing.sm,

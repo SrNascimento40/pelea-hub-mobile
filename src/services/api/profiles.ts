@@ -1,5 +1,5 @@
 import { apiClient } from '@/services/apiClient';
-import { PhysicalProfile, ProgressCheckin, ProgressScores, TechProfile, User } from '@/types';
+import { AssessmentCriterion, CriterionGroup, PhysicalProfile, ProgressCheckin, ProgressScores, TechProfile, User } from '@/types';
 
 export async function listPhysicalProfiles(_actingUser: User, studentId: string): Promise<PhysicalProfile[]> {
   const { data } = await apiClient.get(`/students/${studentId}/physical`);
@@ -76,4 +76,22 @@ export async function createProgressCheckin(
 
 export async function deleteProgressCheckin(_actingUser: User, studentId: string, checkinId: string): Promise<void> {
   await apiClient.delete(`/students/${studentId}/progress/${checkinId}`);
+}
+
+export async function listCriteria(): Promise<AssessmentCriterion[]> {
+  const { data } = await apiClient.get('/assessment-criteria');
+  return data;
+}
+
+export async function createCriterion(input: { name: string; category: CriterionGroup }): Promise<AssessmentCriterion> {
+  const { data } = await apiClient.post('/assessment-criteria', input);
+  return data;
+}
+
+export async function updateCriterion(
+  criterionId: string,
+  input: { name?: string; category?: CriterionGroup; isActive?: boolean }
+): Promise<AssessmentCriterion> {
+  const { data } = await apiClient.patch(`/assessment-criteria/${criterionId}`, input);
+  return data;
 }
