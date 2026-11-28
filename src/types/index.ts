@@ -1,4 +1,4 @@
-export type UserRole = 'owner' | 'trainer' | 'student';
+export type UserRole = 'owner' | 'trainer' | 'student' | 'admin';
 
 export type StudentStatus = 'active' | 'inactive';
 
@@ -24,7 +24,8 @@ export interface Academy {
 
 export interface User {
   id: string;
-  academyId: string;
+  /** null só para o admin da plataforma. */
+  academyId: string | null;
   email: string;
   fullName: string;
   phone: string;
@@ -180,4 +181,42 @@ export interface FinanceSummary {
   overdueCount: number;
   overdueAmount: number;
   revenueThisMonth: number;
+}
+
+// ---- Painel de suporte (admin da plataforma) ----
+
+export interface AdminAcademySummary {
+  id: string;
+  name: string;
+  slug: string;
+  phone: string;
+  address: string;
+  plan: string;
+  isActive: boolean;
+  createdAt: string;
+  ownerNames: string[];
+  trainerCount: number;
+  studentCount: number;
+  activeStudentCount: number;
+}
+
+export interface AdminUser {
+  id: string;
+  academyId: string | null;
+  academyName: string | null;
+  email: string;
+  fullName: string;
+  phone: string;
+  role: UserRole;
+  isActive: boolean;
+  createdAt: string;
+  modalities: string[];
+  studentId: string | null;
+  studentStatus: StudentStatus | null;
+}
+
+export interface AdminAcademyDetail extends AdminAcademySummary {
+  owners: AdminUser[];
+  trainers: AdminUser[];
+  students: AdminUser[];
 }

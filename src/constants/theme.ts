@@ -50,6 +50,7 @@ export const roleLabels: Record<string, string> = {
   owner: 'Dono',
   trainer: 'Treinador',
   student: 'Aluno',
+  admin: 'Suporte',
 };
 
 export const statusColors = {

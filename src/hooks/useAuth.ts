@@ -9,6 +9,9 @@ export function useAuth() {
   const login = useAuthStore((s) => s.login);
   const logout = useAuthStore((s) => s.logout);
   const clearError = useAuthStore((s) => s.clearError);
+  const adminSession = useAuthStore((s) => s.adminSession);
+  const impersonate = useAuthStore((s) => s.impersonate);
+  const stopImpersonation = useAuthStore((s) => s.stopImpersonation);
 
   return {
     user,
@@ -20,5 +23,9 @@ export function useAuth() {
     logout,
     clearError,
     isAuthenticated: !!user,
+    isImpersonating: !!adminSession,
+    adminUser: adminSession?.user ?? null,
+    impersonate,
+    stopImpersonation,
   };
 }
