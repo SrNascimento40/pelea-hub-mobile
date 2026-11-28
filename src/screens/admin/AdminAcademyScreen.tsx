@@ -58,7 +58,13 @@ export function AdminAcademyScreen({ academyId }: { academyId: string }) {
 
       <View style={styles.header}>
         <Text style={styles.title}>{academy.name}</Text>
-        <Badge label={academy.isActive ? 'Acesso ativo' : 'Acesso suspenso'} tone={academy.isActive ? 'success' : 'danger'} />
+        {academy.status === 'approved' ? (
+          <Badge label={academy.isActive ? 'Acesso ativo' : 'Acesso suspenso'} tone={academy.isActive ? 'success' : 'danger'} />
+        ) : (
+          <Pressable onPress={() => router.push('/(admin)/approvals')} accessibilityRole="link">
+            <Badge label={academy.status === 'pending' ? 'Aguardando aprovação' : 'Cadastro recusado'} tone="warning" />
+          </Pressable>
+        )}
       </View>
 
       <Card style={styles.infoCard}>

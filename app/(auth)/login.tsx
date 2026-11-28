@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
@@ -8,6 +9,7 @@ import { colors, fontSize, radius, spacing } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 
 export default function LoginScreen() {
+  const router = useRouter();
   const { login, isLoading, error, clearError } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -52,6 +54,12 @@ export default function LoginScreen() {
           <Button label="Entrar" onPress={handleSubmit} loading={isLoading} fullWidth style={styles.submit} />
         </View>
 
+        <View style={styles.signup}>
+          <Text style={styles.signupText}>Ainda não usa o Pelea Hub?</Text>
+          <Pressable onPress={() => router.push('/(auth)/signup')} hitSlop={8} accessibilityRole="link">
+            <Text style={styles.signupLink}>Cadastrar minha academia</Text>
+          </Pressable>
+        </View>
       </Screen>
     </KeyboardAvoidingView>
   );
@@ -92,5 +100,22 @@ const styles = StyleSheet.create({
   error: {
     color: colors.danger,
     fontSize: fontSize.sm,
+  },
+  signup: {
+    alignItems: 'center',
+    gap: spacing.xs,
+    marginTop: spacing.xl,
+    paddingTop: spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  signupText: {
+    color: colors.textMuted,
+    fontSize: fontSize.sm,
+  },
+  signupLink: {
+    color: colors.primary,
+    fontSize: fontSize.md,
+    fontWeight: '700',
   },
 });

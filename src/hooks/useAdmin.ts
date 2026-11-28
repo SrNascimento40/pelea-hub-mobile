@@ -34,6 +34,30 @@ function useInvalidateAdmin() {
   return () => queryClient.invalidateQueries({ queryKey: ['admin'] });
 }
 
+/** Aprovar ou recusar também marca como lido o aviso do admin, então o sino precisa recarregar. */
+function useInvalidateReview() {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['admin'] }),
+      queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+      queryClient.invalidateQueries({ queryKey: ['notifications-unread'] }),
+    ]);
+}
+
+export function useApproveAcademy() {
+  const invalidate = useInvalidateReview();
+  return useMutation({ mutationFn: adminApi.approveAcademy, onSuccess: invalidate });
+}
+
+export function useRejectAcademy() {
+  const invalidate = useInvalidateReview();
+  return useMutation({
+    mutationFn: ({ academyId, reason }: { academyId: string; reason: string }) => adminApi.rejectAcademy(academyId, reason),
+    onSuccess: invalidate,
+  });
+}
+
 export function useCreateAcademy() {
   const invalidate = useInvalidateAdmin();
   return useMutation({ mutationFn: adminApi.createAcademy, onSuccess: invalidate });

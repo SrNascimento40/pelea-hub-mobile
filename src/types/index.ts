@@ -185,6 +185,8 @@ export interface FinanceSummary {
 
 // ---- Painel de suporte (admin da plataforma) ----
 
+export type AcademyStatus = 'pending' | 'approved' | 'rejected';
+
 export interface AdminAcademySummary {
   id: string;
   name: string;
@@ -195,6 +197,12 @@ export interface AdminAcademySummary {
   isActive: boolean;
   createdAt: string;
   ownerNames: string[];
+  ownerEmail: string | null;
+  ownerPhone: string | null;
+  status: AcademyStatus;
+  signupNote: string;
+  rejectionReason: string;
+  reviewedAt: string | null;
   trainerCount: number;
   studentCount: number;
   activeStudentCount: number;

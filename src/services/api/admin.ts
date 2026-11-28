@@ -69,3 +69,13 @@ export async function impersonate(userId: string): Promise<ImpersonationResult> 
   const { data } = await apiClient.post(`/admin/users/${userId}/impersonate`);
   return { user: data.user, accessToken: data.accessToken, refreshToken: data.refreshToken };
 }
+
+export async function approveAcademy(academyId: string): Promise<AdminAcademyDetail> {
+  const { data } = await apiClient.post(`/admin/academies/${academyId}/approve`);
+  return data;
+}
+
+export async function rejectAcademy(academyId: string, reason: string): Promise<AdminAcademyDetail> {
+  const { data } = await apiClient.post(`/admin/academies/${academyId}/reject`, { reason });
+  return data;
+}

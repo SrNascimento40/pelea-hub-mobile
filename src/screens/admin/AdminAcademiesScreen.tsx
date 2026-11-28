@@ -13,13 +13,19 @@ import { TextField } from '@/components/ui/TextField';
 import { colors, fontSize, spacing } from '@/constants/theme';
 import { useAdminAcademies } from '@/hooks/useAdmin';
 import { useAuth } from '@/hooks/useAuth';
+import { useUnreadCount } from '@/hooks/useNotifications';
 import { formatDate } from '@/utils/format';
 
 export function AdminAcademiesScreen() {
   const router = useRouter();
   const { user } = useAuth();
-  const { data: academies, isLoading, isError, refetch, isRefetching } = useAdminAcademies();
+  const { data: all, isLoading, isError, refetch, isRefetching } = useAdminAcademies();
+  const { data: unread } = useUnreadCount();
   const [search, setSearch] = useState('');
+
+  // Cadastros pendentes ou recusados ficam na tela de aprovação, não na lista de clientes.
+  const academies = useMemo(() => all?.filter((a) => a.status === 'approved'), [all]);
+  const pendingCount = useMemo(() => all?.filter((a) => a.status === 'pending').length ?? 0, [all]);
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -47,11 +53,46 @@ export function AdminAcademiesScreen() {
           <Text style={styles.title}>Academias</Text>
           {user ? <Text style={styles.subtitle}>{user.fullName} · {user.email}</Text> : null}
         </View>
-        <Pressable onPress={() => router.push('/logout')} style={styles.logout} hitSlop={8} accessibilityRole="button">
-          <Ionicons name="log-out-outline" size={20} color={colors.text} />
-          <Text style={styles.logoutText}>Sair</Text>
-        </Pressable>
+        <View style={styles.headerActions}>
+          <Pressable
+            onPress={() => router.push('/(admin)/notifications')}
+            style={styles.bell}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Notificações"
+          >
+            <Ionicons name="notifications-outline" size={20} color={colors.text} />
+            {!!unread && unread > 0 ? (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{unread > 9 ? '9+' : unread}</Text>
+              </View>
+            ) : null}
+          </Pressable>
+          <Pressable onPress={() => router.push('/logout')} style={styles.logout} hitSlop={8} accessibilityRole="button">
+            <Ionicons name="log-out-outline" size={20} color={colors.text} />
+            <Text style={styles.logoutText}>Sair</Text>
+          </Pressable>
+        </View>
       </View>
+
+      <Pressable onPress={() => router.push('/(admin)/approvals')} accessibilityRole="button">
+        <View style={[styles.pending, pendingCount > 0 && styles.pendingActive]}>
+          <Ionicons
+            name={pendingCount > 0 ? 'hourglass-outline' : 'checkmark-done-outline'}
+            size={22}
+            color={pendingCount > 0 ? colors.warning : colors.textMuted}
+          />
+          <View style={styles.flex1}>
+            <Text style={styles.pendingTitle}>
+              {pendingCount === 0
+                ? 'Nenhum cadastro aguardando aprovação'
+                : `${pendingCount} ${pendingCount === 1 ? 'academia aguardando' : 'academias aguardando'} aprovação`}
+            </Text>
+            <Text style={styles.pendingText}>{pendingCount > 0 ? 'Toque para revisar e aprovar' : 'Ver cadastros recusados'}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+        </View>
+      </Pressable>
 
       {academies ? (
         <View style={styles.stats}>
@@ -144,6 +185,62 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   subtitle: {
+    color: colors.textMuted,
+    fontSize: fontSize.sm,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  bell: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badge: {
+    position: 'absolute',
+    top: -2,
+    right: -2,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 3,
+  },
+  badgeText: {
+    color: colors.white,
+    fontSize: 10,
+    fontWeight: '700',
+  },
+  pending: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    marginBottom: spacing.md,
+  },
+  pendingActive: {
+    borderColor: colors.warning,
+    backgroundColor: colors.warningMuted,
+  },
+  pendingTitle: {
+    color: colors.text,
+    fontSize: fontSize.md,
+    fontWeight: '700',
+  },
+  pendingText: {
     color: colors.textMuted,
     fontSize: fontSize.sm,
   },
