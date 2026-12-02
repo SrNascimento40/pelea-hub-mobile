@@ -32,6 +32,7 @@ export function TrainerFormScreen() {
   const [modalities, setModalities] = useState<string[]>([]);
   const [customModality, setCustomModality] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordConfirm, setPasswordConfirm] = useState('');
   const [formError, setFormError] = useState('');
 
   const customSelected = modalities.filter((m) => !COMMON_MODALITIES.includes(m));
@@ -62,6 +63,10 @@ export function TrainerFormScreen() {
     }
     if (password.length < 8) {
       setFormError('A senha de acesso do treinador precisa ter ao menos 8 caracteres.');
+      return;
+    }
+    if (password !== passwordConfirm) {
+      setFormError('As senhas não conferem. Digite a mesma senha nos dois campos.');
       return;
     }
     try {
@@ -137,6 +142,15 @@ export function TrainerFormScreen() {
           placeholder="Mínimo 8 caracteres — repasse ao treinador"
           autoCapitalize="none"
           secureTextEntry
+        />
+        <TextField
+          label="Confirme a senha"
+          value={passwordConfirm}
+          onChangeText={setPasswordConfirm}
+          placeholder="Digite a senha de novo"
+          autoCapitalize="none"
+          secureTextEntry
+          error={passwordConfirm && passwordConfirm !== password ? 'As senhas não conferem.' : undefined}
         />
         {formError ? <Text style={styles.error}>{formError}</Text> : null}
         <Button label="Cadastrar treinador" onPress={handleSubmit} loading={addTrainer.isPending} fullWidth />

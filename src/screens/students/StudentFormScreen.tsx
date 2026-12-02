@@ -22,6 +22,7 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
   const [phone, setPhone] = useState(maskPhone(student?.phone ?? ''));
   const [birthDate, setBirthDate] = useState(student?.birthDate ? isoToBrDate(student.birthDate) : '');
   const [password, setPassword] = useState('');
+  const [passwordConfirm, setPasswordConfirm] = useState('');
   const [address, setAddress] = useState(student?.address ?? '');
   const [observations, setObservations] = useState(student?.observations ?? '');
   const [formError, setFormError] = useState('');
@@ -43,6 +44,10 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
     }
     if (mode === 'create' && password.length < 8) {
       setFormError('A senha de acesso do aluno precisa ter ao menos 8 caracteres.');
+      return;
+    }
+    if (mode === 'create' && password !== passwordConfirm) {
+      setFormError('As senhas não conferem. Digite a mesma senha nos dois campos.');
       return;
     }
 
@@ -104,6 +109,17 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
             placeholder="Mínimo 8 caracteres — repasse ao aluno"
             autoCapitalize="none"
             secureTextEntry
+          />
+        ) : null}
+        {mode === 'create' ? (
+          <TextField
+            label="Confirme a senha"
+            value={passwordConfirm}
+            onChangeText={setPasswordConfirm}
+            placeholder="Digite a senha de novo"
+            autoCapitalize="none"
+            secureTextEntry
+            error={passwordConfirm && passwordConfirm !== password ? 'As senhas não conferem.' : undefined}
           />
         ) : null}
         <TextField label="Endereço" value={address} onChangeText={setAddress} placeholder="Endereço completo" />

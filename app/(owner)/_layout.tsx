@@ -7,6 +7,8 @@ export default function OwnerLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // Ao sair de uma aba, a pilha dela volta para a tela inicial (ex.: Alunos volta para a lista).
+        popToTopOnBlur: true,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },

@@ -20,6 +20,7 @@ export function AdminAcademyFormScreen() {
   const [ownerEmail, setOwnerEmail] = useState('');
   const [ownerPhone, setOwnerPhone] = useState('');
   const [ownerPassword, setOwnerPassword] = useState('');
+  const [ownerPasswordConfirm, setOwnerPasswordConfirm] = useState('');
   const [error, setError] = useState('');
 
   async function handleSubmit() {
@@ -30,6 +31,10 @@ export function AdminAcademyFormScreen() {
     }
     if (ownerPassword.length < 8) {
       setError('A senha do dono precisa ter ao menos 8 caracteres.');
+      return;
+    }
+    if (ownerPassword !== ownerPasswordConfirm) {
+      setError('As senhas não conferem. Digite a mesma senha nos dois campos.');
       return;
     }
     try {
@@ -71,6 +76,15 @@ export function AdminAcademyFormScreen() {
           <TextField label="Email (login)" value={ownerEmail} onChangeText={setOwnerEmail} autoCapitalize="none" keyboardType="email-address" placeholder="dono@email.com" />
           <TextField label="Telefone (opcional)" value={ownerPhone} onChangeText={(t) => setOwnerPhone(maskPhone(t))} keyboardType="phone-pad" placeholder="(11) 99999-9999" />
           <TextField label="Senha de acesso do dono" value={ownerPassword} onChangeText={setOwnerPassword} secureTextEntry autoCapitalize="none" placeholder="Mínimo 8 caracteres" />
+          <TextField
+            label="Confirme a senha"
+            value={ownerPasswordConfirm}
+            onChangeText={setOwnerPasswordConfirm}
+            secureTextEntry
+            autoCapitalize="none"
+            placeholder="Digite a senha de novo"
+            error={ownerPasswordConfirm && ownerPasswordConfirm !== ownerPassword ? 'As senhas não conferem.' : undefined}
+          />
         </Card>
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
