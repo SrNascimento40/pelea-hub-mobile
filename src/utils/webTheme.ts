@@ -6,14 +6,19 @@ const GRAIN_SVG =
 
 const CSS = `
 html, body, #root { background: ${colors.background}; }
+/* Trava a página: só as listas rolam, a barra de menu fica sempre visível.
+   100dvh = altura visível de verdade no celular (sem a área atrás da barra do navegador). */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; width: 100%; }
+#root { height: 100%; height: 100dvh; max-height: 100dvh; overflow: hidden; }
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body::before {
   content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
   opacity: 0.04; mix-blend-mode: overlay; background-size: 128px;
   background-image: url("${GRAIN_SVG}");
 }
-::selection { background: rgba(212,160,60,0.28); color: ${colors.text}; }
-* { scrollbar-width: thin; scrollbar-color: rgba(255,248,230,0.10) transparent; }
+::selection { background: ${colors.primaryGlow}; color: ${colors.text}; }
+* { scrollbar-width: thin; scrollbar-color: ${colors.border} transparent; }
 input:-webkit-autofill { -webkit-text-fill-color: ${colors.text}; transition: background-color 9999s ease-out; }
 `;
 
@@ -35,6 +40,10 @@ export function installWebTheme() {
   style.id = 'pelea-web-theme';
   style.textContent = CSS;
   document.head.appendChild(style);
+
+  // safe-area (notch / barra de gestos) disponível para a barra de menu
+  const viewport = document.querySelector('meta[name="viewport"]');
+  viewport?.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
 
   const meta = document.querySelector('meta[name="theme-color"]') ?? document.createElement('meta');
   meta.setAttribute('name', 'theme-color');

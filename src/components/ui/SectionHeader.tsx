@@ -9,7 +9,7 @@ interface SectionHeaderProps {
   onAction?: () => void;
 }
 
-/** Rótulo de seção no padrão [Rótulo] — mono, âmbar, sem fundo. */
+/** Rótulo de seção no padrão [Rótulo] — mono, cinza, sem fundo. */
 export function SectionHeader({ title, actionLabel, onAction }: SectionHeaderProps) {
   return (
     <View style={styles.row}>
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textMuted,
     fontSize: 12.5,
     letterSpacing: tracking.label,
   },

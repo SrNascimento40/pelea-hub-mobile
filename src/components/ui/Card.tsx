@@ -5,7 +5,7 @@ import { colors, radius, shadows } from '@/constants/theme';
 interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
-  /** Destaque com contorno âmbar + brilho (sem mudar o fundo). */
+  /** Destaque com contorno vermelho fino (fundo continua preto). */
   featured?: boolean;
   style?: ViewStyle | ViewStyle[];
 }
@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
     boxShadow: shadows.card,
   },
   featured: {
+    backgroundColor: colors.surfaceAccent,
     boxShadow: shadows.cardFeatured,
   },
   pressed: {

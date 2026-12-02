@@ -34,7 +34,7 @@ export function OwnerDashboardScreen() {
           <Card featured style={styles.hero}>
             <View style={styles.heroHead}>
               <Text style={styles.heroLabel}>[Receita do mês]</Text>
-              <Ionicons name="trending-up-outline" size={16} color={colors.primary} />
+              <Ionicons name="trending-up-outline" size={16} color={colors.textMuted} />
             </View>
             <Text style={styles.heroValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
               {formatCurrency(summary.revenueThisMonth)}
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   },
   heroLabel: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textMuted,
     fontSize: 12.5,
     letterSpacing: tracking.label,
   },

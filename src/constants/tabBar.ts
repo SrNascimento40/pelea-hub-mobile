@@ -6,6 +6,9 @@ import { colors, fonts } from '@/constants/theme';
 type TabOptions = Exclude<NonNullable<ComponentProps<typeof Tabs>['screenOptions']>, (...args: never[]) => unknown>;
 
 export const tabBarOptions: TabOptions = {
+  // nunca esconder a barra (nem com o teclado aberto)
+  tabBarHideOnKeyboard: false,
+  tabBarPosition: 'bottom',
   tabBarActiveTintColor: colors.primary,
   tabBarInactiveTintColor: colors.textFaint,
   tabBarStyle: {

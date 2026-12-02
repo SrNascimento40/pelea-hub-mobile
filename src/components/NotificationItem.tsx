@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   iconWrapUnread: {
     backgroundColor: colors.primaryMuted,
-    borderColor: 'rgba(212,160,60,0.28)',
+    borderColor: colors.primarySoftBorder,
   },
   body: {
     flex: 1,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 3,
     backgroundColor: colors.primary,
-    boxShadow: '0px 0px 6px rgba(212,160,60,0.8)',
+    boxShadow: `0px 0px 6px ${colors.primary}`,
     marginTop: 6,
   },
 });

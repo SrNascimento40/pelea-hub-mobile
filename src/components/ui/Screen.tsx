@@ -18,7 +18,7 @@ interface ScreenProps {
   onRefresh?: () => void;
   refreshing?: boolean;
   contentStyle?: ViewStyle;
-  /** Brilho ambiente âmbar atrás do topo (login, telas de entrada). */
+  /** Brilho ambiente discreto atrás do topo (só na tela de login). */
   orb?: boolean;
 }
 

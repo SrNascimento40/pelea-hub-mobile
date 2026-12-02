@@ -76,7 +76,7 @@ export function CheckinScreen({ role }: { role: Role }) {
                     <Ionicons
                       name="add-circle-outline"
                       size={24}
-                      color={colors.primary}
+                      color={colors.textMuted}
                       onPress={() => handleCheckin(student.id, student.fullName)}
                     />
                   )
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textMuted,
     fontSize: 12.5,
     fontWeight: '500',
     letterSpacing: tracking.label,

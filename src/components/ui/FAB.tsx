@@ -8,7 +8,7 @@ interface FABProps {
   icon?: keyof typeof Ionicons.glyphMap;
 }
 
-/** Mesmo vocabulário do botão primário: fundo escuro, borda âmbar, brilho. */
+/** Mesmo vocabulário do botão primário: preto, borda vermelha, brilho leve. */
 export function FAB({ onPress, icon = 'add' }: FABProps) {
   return (
     <Pressable

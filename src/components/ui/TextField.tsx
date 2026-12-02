@@ -58,10 +58,10 @@ const styles = StyleSheet.create({
   } as object,
   inputFocused: {
     borderColor: colors.primaryBorder,
-    boxShadow: `0px 0px 0px 3px ${colors.primaryMuted}`,
+    boxShadow: `0px 0px 0px 3px ${colors.primaryGlow}`,
   },
   inputError: {
-    borderColor: 'rgba(184,60,56,0.6)',
+    borderColor: colors.dangerBorder,
   },
   error: {
     color: colors.danger,

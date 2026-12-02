@@ -1,59 +1,71 @@
 import { Platform } from 'react-native';
 
 /**
- * Pelea Hub — Dark Luxury
- * Preto quente, acento âmbar cirúrgico (bordas, labels, números), cards sem borda
- * elevados por sombra + brilho interno no topo. Ver DESIGN.md do projeto.
+ * Pelea Hub — Dark Luxury, preto com detalhes em vermelho
+ * Preto dominante; o vermelho aparece só em poucos pontos: botão principal,
+ * aba ativa, filtro ativo, notificações e links. Cards sem borda, elevados
+ * por sombra + brilho interno no topo.
  *
- * Para trocar o acento (ex.: carmim), altere só o bloco ACCENT.
+ * Para trocar o vermelho, altere só o bloco ACCENT.
  */
 
 // ACCENT ────────────────────────────────────────────────
-const ACCENT = '#d4a03c';
-const ACCENT_BRIGHT = '#e8b84e';
-const ACCENT_RGB = '212,160,60';
+const ACCENT = '#c9302c';
+const ACCENT_BRIGHT = '#e2443f';
+const ACCENT_DEEP = '#5a1212';
+const ACCENT_RGB = '201,48,44';
+const DEEP_RGB = '90,18,18';
 // ────────────────────────────────────────────────────────
 
 export const colors = {
-  // superfícies
-  background: '#0a0907',
-  surface: '#161412', // cards e painéis
-  surfaceAlt: '#100f0d', // áreas rebaixadas: inputs, trilhos, placeholders
-  surfaceRaised: '#1c1a17', // segmento ativo, hover
-  tabBar: '#0d0c0a',
+  // superfícies (preto neutro)
+  background: '#0a0a0a',
+  surface: '#151515', // cards e painéis
+  surfaceAlt: '#0f0f0f', // áreas rebaixadas: inputs, trilhos, placeholders
+  surfaceRaised: '#1e1e1e', // segmento ativo, pressionado
+  surfaceAccent: '#151515', // card em destaque (mesmo preto; destaque vem do contorno)
+  tabBar: '#0d0d0d',
 
   // bordas (quase invisíveis — a elevação vem da sombra)
-  border: 'rgba(255,248,230,0.07)',
-  borderStrong: 'rgba(255,248,230,0.13)',
+  border: 'rgba(255,255,255,0.07)',
+  borderStrong: 'rgba(255,255,255,0.12)',
+  borderHover: 'rgba(255,255,255,0.24)',
 
-  // acento
+  // vermelho (só em detalhes)
   primary: ACCENT,
   primaryBright: ACCENT_BRIGHT,
-  primaryBorder: `rgba(${ACCENT_RGB},0.55)`,
-  primaryGlow: `rgba(${ACCENT_RGB},0.18)`,
-  primaryMuted: `rgba(${ACCENT_RGB},0.08)`,
+  primaryDeep: ACCENT_DEEP,
+  primaryBorder: `rgba(${ACCENT_RGB},0.65)`,
+  primarySoftBorder: `rgba(${ACCENT_RGB},0.30)`,
+  primaryGlow: `rgba(${ACCENT_RGB},0.20)`,
+  primaryMuted: `rgba(${ACCENT_RGB},0.10)`,
 
   // texto
-  text: '#f0ebe0',
-  textDim: '#5a544a', // palavras de apoio em títulos (mesmo peso, só mais escuras)
-  textMuted: '#8a8070', // corpo
-  textFaint: '#524c42', // legendas, metadados
+  text: '#f2f0ed',
+  textDim: '#4d4a47', // palavras de apoio em títulos (mesmo peso, só mais escuras)
+  textMuted: '#8d8883', // corpo
+  textFaint: '#55514d', // legendas, metadados
+  onPrimary: '#ffffff',
 
-  // estados (dessaturados para não brigar com o acento)
-  success: '#3d9e5c',
-  successMuted: 'rgba(61,158,92,0.10)',
-  warning: '#c98a2b',
-  warningMuted: 'rgba(201,138,43,0.10)',
-  danger: '#b83c38',
-  dangerMuted: 'rgba(184,60,56,0.10)',
-  info: '#7d93ad',
-  infoMuted: 'rgba(125,147,173,0.10)',
+  // estados
+  success: '#3fa465',
+  successMuted: 'rgba(63,164,101,0.10)',
+  successBorder: 'rgba(63,164,101,0.30)',
+  warning: '#d6a24a',
+  warningMuted: 'rgba(214,162,74,0.10)',
+  warningBorder: 'rgba(214,162,74,0.30)',
+  danger: '#ff6b5e',
+  dangerMuted: 'rgba(255,107,94,0.10)',
+  dangerBorder: 'rgba(255,107,94,0.38)',
+  info: '#8a9bb3',
+  infoMuted: 'rgba(138,155,179,0.10)',
+  infoBorder: 'rgba(138,155,179,0.35)',
 
   white: '#FFFFFF',
-  onPrimary: '#0a0907', // texto sobre um ponto pequeno de acento (contadores)
 };
 
 export const accentRgb = ACCENT_RGB;
+export const deepRgb = DEEP_RGB;
 
 export const spacing = {
   xs: 4,
@@ -103,13 +115,13 @@ export const tracking = {
 
 /** Elevação sem borda: brilho de 1px no topo + sombra suave. */
 export const shadows = {
-  card: 'inset 0px 1px 0px rgba(255,248,230,0.08), 0px 4px 24px rgba(0,0,0,0.45)',
-  cardPressed: 'inset 0px 1px 0px rgba(255,248,230,0.10), 0px 8px 32px rgba(0,0,0,0.55)',
-  cardFeatured: `inset 0px 1px 0px rgba(255,248,230,0.10), 0px 4px 24px rgba(0,0,0,0.45), 0px 0px 0px 1px rgba(${ACCENT_RGB},0.55), 0px 0px 30px rgba(${ACCENT_RGB},0.12)`,
-  raised: 'inset 0px 1px 0px rgba(255,248,230,0.08), 0px 2px 8px rgba(0,0,0,0.4)',
-  glow: `0px 0px 8px rgba(${ACCENT_RGB},0.45), 0px 0px 20px rgba(${ACCENT_RGB},0.20), 0px 0px 40px rgba(${ACCENT_RGB},0.08)`,
-  glowStrong: `0px 0px 10px rgba(${ACCENT_RGB},0.70), 0px 0px 28px rgba(${ACCENT_RGB},0.35), 0px 0px 52px rgba(${ACCENT_RGB},0.14)`,
-  dialog: 'inset 0px 1px 0px rgba(255,248,230,0.08), 0px 24px 64px rgba(0,0,0,0.7)',
+  card: 'inset 0px 1px 0px rgba(255,255,255,0.07), 0px 4px 24px rgba(0,0,0,0.5)',
+  cardPressed: 'inset 0px 1px 0px rgba(255,255,255,0.09), 0px 8px 32px rgba(0,0,0,0.6)',
+  cardFeatured: `inset 0px 1px 0px rgba(255,255,255,0.10), 0px 4px 24px rgba(0,0,0,0.5), 0px 0px 0px 1px rgba(${ACCENT_RGB},0.35), 0px 0px 28px rgba(${ACCENT_RGB},0.08)`,
+  raised: 'inset 0px 1px 0px rgba(255,255,255,0.07), 0px 2px 8px rgba(0,0,0,0.45)',
+  glow: `0px 0px 6px rgba(${ACCENT_RGB},0.35), 0px 0px 18px rgba(${ACCENT_RGB},0.14)`,
+  glowStrong: `0px 0px 10px rgba(${ACCENT_RGB},0.70), 0px 0px 28px rgba(${ACCENT_RGB},0.36), 0px 0px 56px rgba(${ACCENT_RGB},0.16)`,
+  dialog: 'inset 0px 1px 0px rgba(255,255,255,0.08), 0px 24px 64px rgba(0,0,0,0.75)',
 };
 
 export const roleLabels: Record<string, string> = {

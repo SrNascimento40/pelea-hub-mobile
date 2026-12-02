@@ -8,7 +8,7 @@ interface SegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
 }
 
-/** Trilho rebaixado; o segmento ativo "sobe" com o mesmo brilho dos cards. */
+/** Trilho rebaixado; o segmento ativo "sobe" em cinza. */
 export function SegmentedControl<T extends string>({ options, value, onChange }: SegmentedControlProps<T>) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scroll}>

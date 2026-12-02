@@ -19,8 +19,8 @@ interface ButtonProps {
 }
 
 /**
- * Botões nunca são preenchidos com o acento: fundo escuro + borda.
- * O primário tem borda âmbar e um brilho sempre visível.
+ * Primário: fundo preto, borda vermelha e brilho leve — o detalhe vermelho da tela.
+ * Secundário: fundo escuro com borda discreta.
  */
 export function Button({
   label,
@@ -53,7 +53,7 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'danger' ? colors.danger : colors.primary} />
+        <ActivityIndicator color={variant === 'danger' ? colors.danger : variant === 'primary' ? colors.text : colors.primary} />
       ) : (
         <View style={styles.inner}>
           {icon && !trailingIcon ? <Ionicons name={icon} size={size === 'sm' ? 15 : 17} color={fg} /> : null}
@@ -120,13 +120,18 @@ const variantStyles: Record<Variant, ViewStyle> = {
   },
   danger: {
     backgroundColor: colors.surface,
-    borderColor: 'rgba(184,60,56,0.55)',
+    borderColor: colors.dangerBorder,
   },
 };
 
 const pressedStyles: Record<Variant, ViewStyle> = {
-  primary: { borderColor: colors.primaryBright, boxShadow: shadows.glowStrong, transform: [{ translateY: 1 }] },
-  secondary: { borderColor: 'rgba(255,248,230,0.28)', backgroundColor: colors.surfaceRaised },
+  primary: {
+    backgroundColor: colors.surfaceRaised,
+    borderColor: colors.primaryBright,
+    boxShadow: shadows.glowStrong,
+    transform: [{ translateY: 1 }],
+  },
+  secondary: { borderColor: colors.borderHover, backgroundColor: colors.surfaceRaised },
   ghost: { opacity: 0.6 },
   danger: { borderColor: colors.danger, backgroundColor: colors.dangerMuted },
 };

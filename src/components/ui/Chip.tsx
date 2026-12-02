@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   chipActive: {
-    backgroundColor: colors.primaryMuted,
+    backgroundColor: colors.surfaceRaised,
     borderColor: colors.primaryBorder,
   },
   pressed: {

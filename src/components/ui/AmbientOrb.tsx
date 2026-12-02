@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
-import { accentRgb } from '@/constants/theme';
+import { deepRgb } from '@/constants/theme';
 
 /**
  * Um único brilho elíptico, difuso, atrás do conteúdo. Feito com boxShadow
@@ -25,11 +25,11 @@ const styles = StyleSheet.create({
   top: { top: -40 },
   bottom: { bottom: -40 },
   orb: {
-    width: 260,
-    height: 110,
-    borderRadius: 130,
-    backgroundColor: `rgba(${accentRgb},0.10)`,
-    boxShadow: `0px 0px 120px 70px rgba(${accentRgb},0.10)`,
+    width: 280,
+    height: 120,
+    borderRadius: 140,
+    backgroundColor: `rgba(${deepRgb},0.22)`, // mesma cor da sombra: sem borda visível
+    boxShadow: `0px 0px 160px 110px rgba(${deepRgb},0.22)`,
     transform: [{ scaleX: 1.4 }],
   },
 });

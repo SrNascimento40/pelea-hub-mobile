@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   },
   highlighted: {
     backgroundColor: colors.primaryMuted,
-    boxShadow: `inset 0px 0px 0px 1px rgba(212,160,60,0.22)`,
+    boxShadow: `inset 0px 0px 0px 1px ${colors.primarySoftBorder}`,
   },
   position: {
     width: 24,

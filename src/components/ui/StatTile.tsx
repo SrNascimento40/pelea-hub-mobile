@@ -11,7 +11,7 @@ interface StatTileProps {
 }
 
 const toneColor: Record<NonNullable<StatTileProps['tone']>, string> = {
-  default: colors.primary,
+  default: colors.textMuted,
   success: colors.success,
   warning: colors.warning,
   danger: colors.danger,

@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   formLabel: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textMuted,
     fontSize: 12.5,
     letterSpacing: tracking.label,
     marginBottom: spacing.lg,

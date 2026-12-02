@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     backgroundColor: colors.surfaceAlt,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(125,147,173,0.35)',
+    borderBottomColor: colors.infoBorder,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.sm,
   },
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   },
   button: {
     borderWidth: 1,
-    borderColor: 'rgba(125,147,173,0.45)',
+    borderColor: colors.infoBorder,
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
     borderRadius: 999,

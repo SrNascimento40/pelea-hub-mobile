@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textMuted,
     fontSize: 12.5,
     fontWeight: '500',
     letterSpacing: tracking.label,

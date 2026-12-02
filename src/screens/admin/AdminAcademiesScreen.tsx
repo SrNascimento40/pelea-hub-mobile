@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textMuted,
     fontSize: fontSize.xs,
     fontWeight: '500',
     textTransform: 'uppercase',

@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     fontFamily: fonts.mono,
-    color: colors.primary,
+    color: colors.textFaint,
     fontSize: 12,
     letterSpacing: tracking.label,
   },

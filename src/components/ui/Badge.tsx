@@ -10,12 +10,12 @@ interface BadgeProps {
 }
 
 const toneMap: Record<Tone, { bg: string; fg: string; border: string }> = {
-  success: { bg: colors.successMuted, fg: colors.success, border: 'rgba(61,158,92,0.28)' },
-  warning: { bg: colors.warningMuted, fg: colors.warning, border: 'rgba(201,138,43,0.28)' },
-  danger: { bg: colors.dangerMuted, fg: colors.danger, border: 'rgba(184,60,56,0.30)' },
-  info: { bg: colors.infoMuted, fg: colors.info, border: 'rgba(125,147,173,0.28)' },
+  success: { bg: colors.successMuted, fg: colors.success, border: colors.successBorder },
+  warning: { bg: colors.warningMuted, fg: colors.warning, border: colors.warningBorder },
+  danger: { bg: colors.dangerMuted, fg: colors.danger, border: colors.dangerBorder },
+  info: { bg: colors.infoMuted, fg: colors.info, border: colors.infoBorder },
   neutral: { bg: 'transparent', fg: colors.textMuted, border: colors.borderStrong },
-  accent: { bg: colors.primaryMuted, fg: colors.primary, border: 'rgba(212,160,60,0.30)' },
+  accent: { bg: colors.primaryMuted, fg: colors.primary, border: colors.primarySoftBorder },
 };
 
 /** Pílula de status: ponto + texto mono, fundo quase transparente. */
