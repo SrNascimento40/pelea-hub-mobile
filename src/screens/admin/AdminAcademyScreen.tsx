@@ -14,7 +14,7 @@ import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAdminAcademy, useUpdateAcademy } from '@/hooks/useAdmin';
 import { AdminUser } from '@/types';
 import { formatDate } from '@/utils/format';
@@ -176,7 +176,8 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: tracking.tight,
   },
   infoCard: {
     flexDirection: 'row',

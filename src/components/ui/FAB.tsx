@@ -1,17 +1,22 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, spacing } from '@/constants/theme';
+import { colors, radius, shadows, spacing } from '@/constants/theme';
 
 interface FABProps {
   onPress: () => void;
   icon?: keyof typeof Ionicons.glyphMap;
 }
 
+/** Mesmo vocabulário do botão primário: fundo escuro, borda âmbar, brilho. */
 export function FAB({ onPress, icon = 'add' }: FABProps) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.fab, pressed && styles.pressed]}>
-      <Ionicons name={icon} size={26} color={colors.white} />
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => [styles.fab, pressed && styles.pressed]}
+    >
+      <Ionicons name={icon} size={24} color={colors.primary} />
     </Pressable>
   );
 }
@@ -21,16 +26,18 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: spacing.lg,
     bottom: spacing.xl,
-    width: 56,
-    height: 56,
-    borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+    width: 54,
+    height: 54,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.3)',
-    elevation: 6,
+    boxShadow: `${shadows.glow}, 0px 8px 24px rgba(0,0,0,0.5)`,
   },
   pressed: {
-    opacity: 0.85,
+    borderColor: colors.primaryBright,
+    boxShadow: shadows.glowStrong,
   },
 });

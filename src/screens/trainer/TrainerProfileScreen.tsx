@@ -8,7 +8,7 @@ import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { TopBar } from '@/components/TopBar';
-import { colors, fontSize, roleLabels, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, roleLabels, spacing, tracking } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 import { useChangePassword, useUpdateMe } from '@/hooks/useUsers';
 import { formatDate } from '@/utils/format';
@@ -97,7 +97,7 @@ export function TrainerProfileScreen() {
         <Text style={styles.meta}>Na equipe desde {formatDate(user.createdAt)}</Text>
       </View>
 
-      <Text style={styles.sectionLabel}>Dados pessoais</Text>
+      <Text style={styles.sectionLabel}>[Dados pessoais]</Text>
       <Card style={styles.form}>
         <TextField
           label="Nome completo"
@@ -127,7 +127,7 @@ export function TrainerProfileScreen() {
         />
       </Card>
 
-      <Text style={styles.sectionLabel}>Alterar senha</Text>
+      <Text style={styles.sectionLabel}>[Alterar senha]</Text>
       <Card style={styles.form}>
         <TextField
           label="Senha atual"
@@ -174,9 +174,11 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
   },
   sectionLabel: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
     marginTop: spacing.sm,
   },
   form: {

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAddTrainer } from '@/hooks/useAcademy';
 import { maskDate, maskPhone, parseBrDate } from '@/utils/masks';
 
@@ -163,8 +163,9 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
     marginBottom: spacing.lg,
+    letterSpacing: tracking.tight,
   },
   form: {
     gap: spacing.md,

@@ -8,7 +8,7 @@ import { Screen } from '@/components/ui/Screen';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { StatTile } from '@/components/ui/StatTile';
 import { TopBar } from '@/components/TopBar';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 import { useStudentAttendance } from '@/hooks/useAttendance';
 import { useStudentFees } from '@/hooks/useFinance';
@@ -18,9 +18,9 @@ import { useMyStudentProfile } from '@/hooks/useStudents';
 import { formatCurrency, formatDate } from '@/utils/format';
 
 const FEE_STATUS_LABEL: Record<string, string> = { paid: 'Pago', pending: 'Pendente', overdue: 'Atrasado' };
-const FEE_STATUS_TONE: Record<string, 'success' | 'warning' | 'danger'> = {
+const FEE_STATUS_TONE: Record<string, 'success' | 'neutral' | 'danger'> = {
   paid: 'success',
-  pending: 'warning',
+  pending: 'neutral',
   overdue: 'danger',
 };
 
@@ -71,14 +71,18 @@ export function StudentDashboardScreen() {
         </Card>
       ) : (
         <Card>
-          <Text style={styles.upToDate}>Você está em dia com as mensalidades! 🎉</Text>
+          <Text style={styles.upToDate}>Você está em dia com as mensalidades.</Text>
         </Card>
       )}
 
       <SectionHeader title="Perfil técnico" actionLabel="Ver perfil" onAction={() => router.push('/(student)/profile')} />
       <Card>
         <Text style={styles.techLevel}>{technical?.level ?? 'Ainda não avaliado'}</Text>
-        {technical ? <Text style={styles.techMeta}>{technical.graduation} · {technical.trainingTime} de treino</Text> : null}
+        {technical ? (
+          <Text style={styles.techMeta} numberOfLines={1}>
+            {technical.graduation.toUpperCase()} // {technical.trainingTime.toUpperCase()} DE TREINO
+          </Text>
+        ) : null}
       </Card>
     </Screen>
   );
@@ -100,8 +104,10 @@ const styles = StyleSheet.create({
   },
   feeAmount: {
     color: colors.text,
-    fontSize: fontSize.xl,
+    fontSize: fontSize.xxl,
     fontWeight: '800',
+    letterSpacing: tracking.tight,
+    fontVariant: ['tabular-nums'],
   },
   feeDue: {
     color: colors.textMuted,
@@ -114,12 +120,15 @@ const styles = StyleSheet.create({
   },
   techLevel: {
     color: colors.text,
-    fontSize: fontSize.lg,
+    fontSize: fontSize.xl,
     fontWeight: '700',
+    letterSpacing: tracking.snug,
   },
   techMeta: {
-    color: colors.textMuted,
-    fontSize: fontSize.sm,
-    marginTop: 2,
+    fontFamily: fonts.mono,
+    color: colors.textFaint,
+    fontSize: 11,
+    letterSpacing: 0.4,
+    marginTop: 6,
   },
 });

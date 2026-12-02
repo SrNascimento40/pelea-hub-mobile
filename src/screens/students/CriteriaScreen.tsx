@@ -11,7 +11,7 @@ import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { CRITERION_GROUPS, PROGRESS_SKILLS } from '@/components/FighterProgress';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 import { useCreateCriterion, useCriteria, useUpdateCriterion } from '@/hooks/useProfiles';
 import { AssessmentCriterion, CriterionGroup } from '@/types';
@@ -61,7 +61,7 @@ export function CriteriaScreen() {
 
       {canEdit ? (
         <Card style={styles.section}>
-          <Text style={styles.sectionTitle}>Novo critério</Text>
+          <Text style={styles.sectionTitle}>[Novo critério]</Text>
           <TextField label="Nome" value={name} onChangeText={setName} placeholder="Ex.: Disciplina, Esquiva, Pular corda" maxLength={60} />
           <View style={styles.chips}>
             {CRITERION_GROUPS.map((g) => (
@@ -189,7 +189,8 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: tracking.tight,
   },
   subtitle: {
     color: colors.textMuted,
@@ -202,9 +203,11 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   sectionTitle: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
   },
   chips: {
     flexDirection: 'row',
@@ -216,11 +219,12 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   groupLabel: {
+    fontFamily: fonts.mono,
     color: colors.textMuted,
     fontSize: fontSize.xs,
-    fontWeight: '700',
+    fontWeight: '500',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: tracking.label,
   },
   hint: {
     color: colors.textMuted,

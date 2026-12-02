@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { colors, fontSize, radius, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius, shadows, spacing } from '@/constants/theme';
 
 interface SegmentedControlProps<T extends string> {
   options: { key: T; label: string }[];
@@ -8,6 +8,7 @@ interface SegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
 }
 
+/** Trilho rebaixado; o segmento ativo "sobe" com o mesmo brilho dos cards. */
 export function SegmentedControl<T extends string>({ options, value, onChange }: SegmentedControlProps<T>) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scroll}>
@@ -18,6 +19,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
             <TouchableOpacity
               key={option.key}
               onPress={() => onChange(option.key)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
               style={[styles.segment, active && styles.segmentActive]}
             >
               <Text style={[styles.label, active && styles.labelActive]}>{option.label}</Text>
@@ -32,28 +35,33 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
 const styles = StyleSheet.create({
   scroll: {
     marginBottom: spacing.md,
+    flexGrow: 0,
   },
   container: {
     flexDirection: 'row',
     backgroundColor: colors.surfaceAlt,
-    borderRadius: radius.md,
-    padding: 4,
-    gap: 4,
+    borderRadius: radius.md + 2,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 3,
+    gap: 2,
   },
   segment: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
     borderRadius: radius.sm,
   },
   segmentActive: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.surfaceRaised,
+    boxShadow: shadows.raised,
   },
   label: {
-    color: colors.textMuted,
+    fontFamily: fonts.sans,
+    color: colors.textFaint,
     fontSize: fontSize.sm,
     fontWeight: '600',
   },
   labelActive: {
-    color: colors.white,
+    color: colors.text,
   },
 });

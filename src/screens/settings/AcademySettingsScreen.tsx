@@ -9,7 +9,7 @@ import { ListRow } from '@/components/ui/ListRow';
 import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, roleLabels, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, roleLabels, shadows, spacing, tracking } from '@/constants/theme';
 import { useAcademy, useUpdateAcademy } from '@/hooks/useAcademy';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -58,7 +58,7 @@ export function AcademySettingsScreen() {
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
       </Pressable>
 
-      <Text style={styles.sectionLabel}>Dados da academia</Text>
+      <Text style={styles.sectionLabel}>[Dados da academia]</Text>
       <View style={styles.form}>
         <TextField label="Nome" value={name} onChangeText={setName} />
         <TextField label="Endereço" value={address} onChangeText={setAddress} />
@@ -78,15 +78,15 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: tracking.tight,
   },
   settingsRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    boxShadow: shadows.card,
     borderRadius: 12,
     padding: spacing.md,
   },
@@ -97,9 +97,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   sectionLabel: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
     marginTop: spacing.sm,
   },
   form: {

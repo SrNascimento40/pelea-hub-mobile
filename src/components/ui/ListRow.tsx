@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 
 interface ListRowProps {
   leading?: React.ReactNode;
@@ -27,7 +27,7 @@ export function ListRow({ leading, title, subtitle, trailing, onPress, showChevr
         ) : null}
       </View>
       {trailing}
-      {showChevron ? <Ionicons name="chevron-forward" size={18} color={colors.textFaint} /> : null}
+      {showChevron ? <Ionicons name="chevron-forward" size={16} color={colors.textFaint} /> : null}
     </View>
   );
 
@@ -50,18 +50,21 @@ const styles = StyleSheet.create({
   },
   middle: {
     flex: 1,
-    gap: 2,
+    gap: 3,
   },
   title: {
+    fontFamily: fonts.sans,
     color: colors.text,
     fontSize: fontSize.md,
     fontWeight: '600',
+    letterSpacing: tracking.snug / 2,
   },
   subtitle: {
+    fontFamily: fonts.sans,
     color: colors.textMuted,
     fontSize: fontSize.sm,
   },
   pressed: {
-    opacity: 0.7,
+    opacity: 0.6,
   },
 });

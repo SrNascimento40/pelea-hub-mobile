@@ -3,7 +3,7 @@ import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { colors, fontSize, radius, spacing } from '@/constants/theme';
+import { colors, fontSize, radius, shadows, spacing } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 import { useCancelFee, useFeeHistory, usePayFee } from '@/hooks/useFinance';
 import { MonthlyFee } from '@/types';
@@ -16,9 +16,9 @@ const STATUS_LABEL: Record<MonthlyFee['status'], string> = {
   overdue: 'Atrasado',
 };
 
-const STATUS_TONE: Record<MonthlyFee['status'], 'success' | 'warning' | 'danger'> = {
+const STATUS_TONE: Record<MonthlyFee['status'], 'success' | 'neutral' | 'danger'> = {
   paid: 'success',
-  pending: 'warning',
+  pending: 'neutral',
   overdue: 'danger',
 };
 
@@ -112,7 +112,7 @@ export function FeeActionModal({ fee, studentName, onClose }: FeeActionModalProp
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: 'rgba(6,5,4,0.78)',
     justifyContent: 'flex-end',
   },
   sheet: {
@@ -120,8 +120,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
     maxHeight: '80%',
-    borderWidth: 1,
-    borderColor: colors.border,
+    boxShadow: shadows.card,
   },
   content: {
     padding: spacing.xl,

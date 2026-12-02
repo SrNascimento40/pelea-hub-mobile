@@ -15,7 +15,7 @@ export function ImpersonationBanner() {
 
   return (
     <View style={[styles.bar, { paddingTop: insets.top + spacing.sm }]}>
-      <Ionicons name="eye-outline" size={18} color={colors.white} />
+      <Ionicons name="eye-outline" size={16} color={colors.info} />
       <Text style={styles.text} numberOfLines={2}>
         Acessando como <Text style={styles.strong}>{user.fullName}</Text> ({roleLabels[user.role]})
       </Text>
@@ -39,26 +39,30 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.info,
+    backgroundColor: colors.surfaceAlt,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(125,147,173,0.35)',
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.sm,
   },
   text: {
     flex: 1,
-    color: colors.white,
+    color: colors.textMuted,
     fontSize: fontSize.sm,
   },
   strong: {
+    color: colors.text,
     fontWeight: '700',
   },
   button: {
-    backgroundColor: 'rgba(0,0,0,0.25)',
+    borderWidth: 1,
+    borderColor: 'rgba(125,147,173,0.45)',
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
     borderRadius: 999,
   },
   buttonText: {
-    color: colors.white,
+    color: colors.info,
     fontSize: fontSize.sm,
     fontWeight: '700',
   },

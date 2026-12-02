@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, fontSize, radius, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius } from '@/constants/theme';
 
 interface ChipProps {
   label: string;
@@ -10,7 +10,12 @@ interface ChipProps {
 
 export function Chip({ label, active, onPress }: ChipProps) {
   return (
-    <Pressable onPress={onPress} style={[styles.chip, active && styles.chipActive]}>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!active }}
+      style={({ pressed }) => [styles.chip, active && styles.chipActive, pressed && !active && styles.pressed]}
+    >
       <Text style={[styles.label, active && styles.labelActive]}>{label}</Text>
     </Pressable>
   );
@@ -18,23 +23,29 @@ export function Chip({ label, active, onPress }: ChipProps) {
 
 const styles = StyleSheet.create({
   chip: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
     borderRadius: radius.pill,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: colors.border,
   },
   chipActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
+    backgroundColor: colors.primaryMuted,
+    borderColor: colors.primaryBorder,
+  },
+  pressed: {
+    borderColor: colors.borderStrong,
   },
   label: {
+    fontFamily: fonts.sans,
     color: colors.textMuted,
     fontSize: fontSize.sm,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   labelActive: {
-    color: colors.white,
+    color: colors.text,
+    fontWeight: '600',
   },
 });
+

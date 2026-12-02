@@ -1,36 +1,40 @@
 import React from 'react';
 import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
-import { colors, radius, spacing } from '@/constants/theme';
+import { colors, radius, shadows } from '@/constants/theme';
 
 interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
-  style?: ViewStyle;
+  /** Destaque com contorno âmbar + brilho (sem mudar o fundo). */
+  featured?: boolean;
+  style?: ViewStyle | ViewStyle[];
 }
 
-export function Card({ children, onPress, style }: CardProps) {
+/** Card sem borda: a elevação vem do contraste de fundo + brilho interno no topo. */
+export function Card({ children, onPress, featured, style }: CardProps) {
+  const base = [styles.card, featured && styles.featured];
   if (onPress) {
     return (
-      <Pressable
-        onPress={onPress}
-        style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}
-      >
+      <Pressable onPress={onPress} style={({ pressed }) => [...base, pressed && styles.pressed, style]}>
         {children}
       </Pressable>
     );
   }
-  return <View style={[styles.card, style]}>{children}</View>;
+  return <View style={[...base, style]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.lg,
+    padding: 20,
+    boxShadow: shadows.card,
+  },
+  featured: {
+    boxShadow: shadows.cardFeatured,
   },
   pressed: {
-    opacity: 0.85,
+    boxShadow: shadows.cardPressed,
+    backgroundColor: colors.surfaceRaised,
   },
 });

@@ -7,7 +7,7 @@ import { ListRow } from '@/components/ui/ListRow';
 import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TopBar } from '@/components/TopBar';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAttendanceSummary, useTodayAttendance } from '@/hooks/useAttendance';
 import { formatDateTime } from '@/utils/format';
 
@@ -36,7 +36,7 @@ export function AttendanceHistoryScreen({ role }: { role: Role }) {
         </Card>
       ) : null}
 
-      <Text style={styles.sectionLabel}>Hoje ({today?.length ?? 0})</Text>
+      <Text style={styles.sectionLabel}>[Hoje ({today?.length ?? 0})]</Text>
       {isLoading ? (
         <LoadingView />
       ) : today && today.length > 0 ? (
@@ -84,8 +84,10 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   sectionLabel: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
   },
 });

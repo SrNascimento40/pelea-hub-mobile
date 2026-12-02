@@ -1,15 +1,14 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '@/components/ui/Avatar';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius, spacing } from '@/constants/theme';
 import { RankingRow } from '@/types';
 
-const MEDAL: Record<number, string> = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
 export function RankingListItem({ row, highlighted }: { row: RankingRow; highlighted?: boolean }) {
   return (
     <View style={[styles.row, highlighted && styles.highlighted]}>
-      <Text style={styles.position}>{MEDAL[row.position] ?? row.position}</Text>
+      <Text style={[styles.position, row.position <= 3 && styles.podium]}>{String(row.position).padStart(2, '0')}</Text>
       <Avatar name={row.studentName} photoUrl={row.studentPhotoUrl} size={38} />
       <Text style={styles.name} numberOfLines={1}>
         {row.studentName}
@@ -26,17 +25,21 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.sm,
-    borderRadius: 12,
+    borderRadius: radius.md,
   },
   highlighted: {
     backgroundColor: colors.primaryMuted,
+    boxShadow: `inset 0px 0px 0px 1px rgba(212,160,60,0.22)`,
   },
   position: {
-    width: 28,
-    textAlign: 'center',
-    color: colors.textMuted,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    width: 24,
+    fontFamily: fonts.mono,
+    color: colors.textFaint,
+    fontSize: fontSize.sm,
+    fontWeight: '600',
+  },
+  podium: {
+    color: colors.primary,
   },
   name: {
     flex: 1,
@@ -45,8 +48,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   points: {
-    color: colors.primary,
+    fontFamily: fonts.mono,
+    color: colors.text,
     fontSize: fontSize.sm,
-    fontWeight: '700',
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
   },
 });

@@ -10,7 +10,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius, shadows, spacing, tracking } from '@/constants/theme';
 import { useAdminAcademies } from '@/hooks/useAdmin';
 import { useAuth } from '@/hooks/useAuth';
 import { useUnreadCount } from '@/hooks/useNotifications';
@@ -173,16 +173,18 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   eyebrow: {
-    color: colors.info,
+    fontFamily: fonts.mono,
+    color: colors.primary,
     fontSize: fontSize.xs,
-    fontWeight: '700',
+    fontWeight: '500',
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: tracking.label,
   },
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: tracking.tight,
   },
   subtitle: {
     color: colors.textMuted,
@@ -196,10 +198,9 @@ const styles = StyleSheet.create({
   bell: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: radius.md,
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    boxShadow: shadows.raised,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -216,7 +217,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 3,
   },
   badgeText: {
-    color: colors.white,
+    color: colors.onPrimary,
     fontSize: 10,
     fontWeight: '700',
   },
@@ -226,8 +227,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
+    boxShadow: shadows.card,
     backgroundColor: colors.surface,
     marginBottom: spacing.md,
   },
@@ -252,8 +252,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderRadius: 999,
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    boxShadow: shadows.raised,
   },
   logoutText: {
     color: colors.text,
@@ -269,8 +268,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.surface,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
+    boxShadow: shadows.card,
     padding: spacing.md,
     gap: 2,
   },

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, radius, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius, spacing, tracking } from '@/constants/theme';
 import { signupAcademy } from '@/services/api/signup';
 import { maskPhone } from '@/utils/masks';
 
@@ -108,7 +108,7 @@ export function AcademySignupScreen() {
 
         <View style={styles.form}>
           <Card style={styles.section}>
-            <Text style={styles.sectionTitle}>Academia</Text>
+            <Text style={styles.sectionTitle}>[Academia]</Text>
             <TextField label="Nome da academia" value={academyName} onChangeText={setAcademyName} placeholder="Ex.: Boxe Kids Centro" />
             <TextField label="Cidade (opcional)" value={city} onChangeText={setCity} placeholder="Ex.: Campinas, SP" />
             <TextField
@@ -121,7 +121,7 @@ export function AcademySignupScreen() {
           </Card>
 
           <Card style={styles.section}>
-            <Text style={styles.sectionTitle}>Responsável</Text>
+            <Text style={styles.sectionTitle}>[Responsável]</Text>
             <TextField label="Seu nome completo" value={ownerName} onChangeText={setOwnerName} />
             <TextField
               label="Email (será o seu login)"
@@ -143,7 +143,7 @@ export function AcademySignupScreen() {
           </Card>
 
           <Card style={styles.section}>
-            <Text style={styles.sectionTitle}>Conte um pouco sobre a academia (opcional)</Text>
+            <Text style={styles.sectionTitle}>[Conte um pouco sobre a academia (opcional)]</Text>
             <TextField
               label="Mensagem"
               value={note}
@@ -183,7 +183,8 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: tracking.tight,
   },
   subtitle: {
     color: colors.textMuted,
@@ -198,9 +199,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   sectionTitle: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
   },
   textarea: {
     minHeight: 80,

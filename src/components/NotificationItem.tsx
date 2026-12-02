@@ -45,11 +45,14 @@ const styles = StyleSheet.create({
     height: 36,
     borderRadius: radius.md,
     backgroundColor: colors.surfaceAlt,
+    borderWidth: 1,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
   iconWrapUnread: {
     backgroundColor: colors.primaryMuted,
+    borderColor: 'rgba(212,160,60,0.28)',
   },
   body: {
     flex: 1,
@@ -73,10 +76,11 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    width: 6,
+    height: 6,
+    borderRadius: 3,
     backgroundColor: colors.primary,
+    boxShadow: '0px 0px 6px rgba(212,160,60,0.8)',
     marginTop: 6,
   },
 });

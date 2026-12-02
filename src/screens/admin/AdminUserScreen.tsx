@@ -11,7 +11,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, roleLabels, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, roleLabels, spacing, tracking } from '@/constants/theme';
 import { useAdminUser, useResetPassword, useUpdateUser } from '@/hooks/useAdmin';
 import { useAuth } from '@/hooks/useAuth';
 import { formatDate } from '@/utils/format';
@@ -105,7 +105,7 @@ export function AdminUserScreen({ userId }: { userId: string }) {
       <Text style={styles.since}>Conta criada em {formatDate(person.createdAt)}</Text>
 
       <Card style={styles.section}>
-        <Text style={styles.sectionTitle}>Ver o que o usuário vê</Text>
+        <Text style={styles.sectionTitle}>[Ver o que o usuário vê]</Text>
         <Text style={styles.hint}>
           Abre o app exatamente como {person.fullName.split(' ')[0]} enxerga, para reproduzir e resolver o problema. Uma faixa no topo leva você de volta ao suporte.
         </Text>
@@ -120,7 +120,7 @@ export function AdminUserScreen({ userId }: { userId: string }) {
       </Card>
 
       <Card style={styles.section}>
-        <Text style={styles.sectionTitle}>Dados de acesso</Text>
+        <Text style={styles.sectionTitle}>[Dados de acesso]</Text>
         <TextField label="Nome completo" value={fullName} onChangeText={setFullName} />
         <TextField label="Email (login)" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
         <TextField label="Telefone" value={phone} onChangeText={(t) => setPhone(maskPhone(t))} keyboardType="phone-pad" placeholder="(11) 99999-9999" />
@@ -129,7 +129,7 @@ export function AdminUserScreen({ userId }: { userId: string }) {
       </Card>
 
       <Card style={styles.section}>
-        <Text style={styles.sectionTitle}>Redefinir senha</Text>
+        <Text style={styles.sectionTitle}>[Redefinir senha]</Text>
         <Text style={styles.hint}>Use quando o usuário esqueceu a senha. A senha antiga deixa de funcionar na hora.</Text>
         <TextField label="Nova senha" value={newPassword} onChangeText={setNewPassword} secureTextEntry placeholder="Mínimo 8 caracteres" autoCapitalize="none" />
         {passwordMessage ? <Text style={passwordMessage.ok ? styles.success : styles.error}>{passwordMessage.text}</Text> : null}
@@ -238,9 +238,11 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   sectionTitle: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
   },
   hint: {
     color: colors.textMuted,

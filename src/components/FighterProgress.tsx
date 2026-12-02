@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, radius, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius, spacing, tracking } from '@/constants/theme';
 import { useStudentAttendance } from '@/hooks/useAttendance';
 import { useCreateCriterion, useCreateProgressCheckin, useCriteria } from '@/hooks/useProfiles';
 import { AssessmentCriterion, CriterionGroup, ProgressCheckin, ProgressScoreKey, ProgressScores } from '@/types';
@@ -388,11 +388,12 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   groupLabel: {
+    fontFamily: fonts.mono,
     color: colors.textMuted,
     fontSize: fontSize.xs,
-    fontWeight: '700',
+    fontWeight: '500',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: tracking.label,
   },
   scoreRow: {
     flexDirection: 'row',
@@ -493,7 +494,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   pickerOptionActive: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryMuted,
     borderColor: colors.primary,
   },
   pickerText: {
@@ -502,7 +503,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   pickerTextActive: {
-    color: colors.white,
+    color: colors.primary,
   },
   addLink: {
     alignSelf: 'flex-start',

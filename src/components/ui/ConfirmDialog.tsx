@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
-import { colors, fontSize, radius, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, radius, shadows, spacing } from '@/constants/theme';
 import { Button } from '@/components/ui/Button';
 
 interface ConfirmDialogProps {
@@ -51,36 +51,40 @@ export function ConfirmDialog({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: 'rgba(6,5,4,0.78)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.xl,
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: radius.xl,
     padding: spacing.xl,
     width: '100%',
-    maxWidth: 360,
+    maxWidth: 380,
     gap: spacing.sm,
+    boxShadow: shadows.dialog,
   },
   title: {
+    fontFamily: fonts.sans,
     color: colors.text,
     fontSize: fontSize.lg,
     fontWeight: '700',
+    letterSpacing: -0.3,
   },
   description: {
+    fontFamily: fonts.sans,
     color: colors.textMuted,
     fontSize: fontSize.sm,
+    lineHeight: 20,
   },
   actions: {
     flexDirection: 'row',
     gap: spacing.sm,
-    marginTop: spacing.md,
+    marginTop: spacing.lg,
   },
   actionButton: {
     flex: 1,
+    paddingHorizontal: spacing.md,
   },
 });

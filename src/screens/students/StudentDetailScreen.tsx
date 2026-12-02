@@ -16,7 +16,7 @@ import { TextField } from '@/components/ui/TextField';
 import { FeeActionModal } from '@/components/FeeActionModal';
 import { FeeRow } from '@/components/FeeRow';
 import { averageScore, ProgressCheckinCard, ProgressCheckinForm } from '@/components/FighterProgress';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 import { useCheckin, useStudentAttendance } from '@/hooks/useAttendance';
 import { useCreateFee, useStudentFees } from '@/hooks/useFinance';
@@ -222,9 +222,9 @@ function FinanceTab({ studentId, studentName }: { studentId: string; studentName
               <Switch
                 value={recurring}
                 onValueChange={setRecurring}
-                trackColor={{ true: colors.primary, false: colors.border }}
-                thumbColor={colors.white}
-                {...({ activeThumbColor: colors.white } as object)}
+                trackColor={{ true: colors.primaryBorder, false: colors.borderStrong }}
+                thumbColor={recurring ? colors.primaryBright : colors.textMuted}
+                {...({ activeThumbColor: colors.primaryBright } as object)}
               />
             </View>
             {feeError ? <Text style={styles.error}>{feeError}</Text> : null}
@@ -381,7 +381,7 @@ function ProgressTab({ studentId, basePath }: { studentId: string; basePath: str
 
       {checkins.length > 1 ? (
         <>
-          <Text style={styles.sectionLabel}>Histórico</Text>
+          <Text style={styles.sectionLabel}>[Histórico]</Text>
           {checkins.slice(1).map((checkin, i) => {
             const expanded = expandedId === checkin.id;
             const avg = averageScore(checkin);
@@ -455,7 +455,7 @@ function ProfileTab({ studentId }: { studentId: string }) {
 
   return (
     <View style={styles.tabContent}>
-      <Text style={styles.sectionLabel}>Perfil físico</Text>
+      <Text style={styles.sectionLabel}>[Perfil físico]</Text>
       <Card>
         {latestPhysical ? (
           <>
@@ -498,7 +498,7 @@ function ProfileTab({ studentId }: { studentId: string }) {
         )
       ) : null}
 
-      <Text style={styles.sectionLabel}>Perfil técnico</Text>
+      <Text style={styles.sectionLabel}>[Perfil técnico]</Text>
       <Card>
         {latestTechnical ? (
           <>
@@ -671,9 +671,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   sectionLabel: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
     marginTop: spacing.sm,
   },
   textarea: {

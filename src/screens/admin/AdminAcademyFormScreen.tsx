@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useCreateAcademy } from '@/hooks/useAdmin';
 import { maskPhone } from '@/utils/masks';
 
@@ -64,14 +64,14 @@ export function AdminAcademyFormScreen() {
 
       <View style={styles.form}>
         <Card style={styles.section}>
-          <Text style={styles.sectionTitle}>Academia</Text>
+          <Text style={styles.sectionTitle}>[Academia]</Text>
           <TextField label="Nome da academia" value={name} onChangeText={setName} placeholder="Ex.: Boxe Kids Centro" />
           <TextField label="Telefone (opcional)" value={phone} onChangeText={(t) => setPhone(maskPhone(t))} keyboardType="phone-pad" placeholder="(11) 99999-9999" />
           <TextField label="Endereço (opcional)" value={address} onChangeText={setAddress} />
         </Card>
 
         <Card style={styles.section}>
-          <Text style={styles.sectionTitle}>Dono</Text>
+          <Text style={styles.sectionTitle}>[Dono]</Text>
           <TextField label="Nome completo" value={ownerName} onChangeText={setOwnerName} />
           <TextField label="Email (login)" value={ownerEmail} onChangeText={setOwnerEmail} autoCapitalize="none" keyboardType="email-address" placeholder="dono@email.com" />
           <TextField label="Telefone (opcional)" value={ownerPhone} onChangeText={(t) => setOwnerPhone(maskPhone(t))} keyboardType="phone-pad" placeholder="(11) 99999-9999" />
@@ -108,7 +108,8 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: fontSize.xxl,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: tracking.tight,
   },
   subtitle: {
     color: colors.textMuted,
@@ -123,9 +124,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   sectionTitle: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
   },
   error: {
     color: colors.danger,

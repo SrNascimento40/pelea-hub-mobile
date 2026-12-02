@@ -12,9 +12,9 @@ const STATUS_LABEL: Record<MonthlyFee['status'], string> = {
   overdue: 'Atrasado',
 };
 
-const STATUS_TONE: Record<MonthlyFee['status'], 'success' | 'warning' | 'danger'> = {
+const STATUS_TONE: Record<MonthlyFee['status'], 'success' | 'neutral' | 'danger'> = {
   paid: 'success',
-  pending: 'warning',
+  pending: 'neutral',
   overdue: 'danger',
 };
 
@@ -50,5 +50,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: fontSize.sm,
     fontWeight: '700',
+    fontVariant: ['tabular-nums'],
   },
 });

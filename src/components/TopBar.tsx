@@ -2,7 +2,8 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { Headline } from '@/components/ui/Headline';
+import { colors, fonts, radius, shadows, spacing, tracking } from '@/constants/theme';
 import { useUnreadCount } from '@/hooks/useNotifications';
 
 interface TopBarProps {
@@ -11,19 +12,35 @@ interface TopBarProps {
   notificationsHref: string;
 }
 
+/** "Olá, João" → "Olá," apagado + "João" em destaque. Outros títulos ficam inteiros em destaque. */
+function splitTitle(title: string): { dim?: string; bright: string } {
+  const m = title.match(/^(Olá,)\s+(.+)$/);
+  if (m) return { dim: m[1], bright: m[2] };
+  const meu = title.match(/^(Meu|Minha)\s+(.+)$/);
+  if (meu) return { dim: meu[1], bright: meu[2] };
+  return { bright: title };
+}
+
 export function TopBar({ title, subtitle, notificationsHref }: TopBarProps) {
   const router = useRouter();
   const { data: unread } = useUnreadCount();
+  const parts = splitTitle(title);
+  const hasUnread = !!unread && unread > 0;
 
   return (
     <View style={styles.container}>
       <View style={styles.texts}>
-        <Text style={styles.title}>{title}</Text>
-        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        {subtitle ? <Text style={styles.eyebrow}>[{subtitle}]</Text> : null}
+        <Headline dim={parts.dim} bright={parts.bright} />
       </View>
-      <Pressable onPress={() => router.push(notificationsHref)} style={styles.bell}>
-        <Ionicons name="notifications-outline" size={22} color={colors.text} />
-        {!!unread && unread > 0 ? (
+      <Pressable
+        onPress={() => router.push(notificationsHref)}
+        accessibilityRole="button"
+        accessibilityLabel={hasUnread ? `Notificações, ${unread} não lidas` : 'Notificações'}
+        style={({ pressed }) => [styles.bell, pressed && styles.bellPressed]}
+      >
+        <Ionicons name="notifications-outline" size={19} color={colors.text} />
+        {hasUnread ? (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{unread > 9 ? '9+' : unread}</Text>
           </View>
@@ -36,48 +53,51 @@ export function TopBar({ title, subtitle, notificationsHref }: TopBarProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     justifyContent: 'space-between',
-    marginBottom: spacing.md,
+    gap: spacing.md,
+    marginBottom: spacing.xl,
   },
   texts: {
     flex: 1,
-    gap: 2,
+    gap: 6,
   },
-  title: {
-    color: colors.text,
-    fontSize: fontSize.xxl,
-    fontWeight: '700',
-  },
-  subtitle: {
-    color: colors.textMuted,
-    fontSize: fontSize.sm,
+  eyebrow: {
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12,
+    letterSpacing: tracking.label,
   },
   bell: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: radius.md,
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
+    boxShadow: shadows.raised,
+  },
+  bellPressed: {
+    backgroundColor: colors.surfaceRaised,
   },
   badge: {
     position: 'absolute',
-    top: -2,
-    right: -2,
-    minWidth: 16,
-    height: 16,
-    borderRadius: 8,
+    top: -4,
+    right: -4,
+    minWidth: 17,
+    height: 17,
+    borderRadius: 9,
     backgroundColor: colors.primary,
+    borderWidth: 2,
+    borderColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 3,
   },
   badgeText: {
-    color: colors.white,
-    fontSize: 10,
+    fontFamily: fonts.mono,
+    color: colors.onPrimary,
+    fontSize: 9,
     fontWeight: '700',
   },
 });

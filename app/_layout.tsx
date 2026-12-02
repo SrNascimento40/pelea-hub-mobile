@@ -10,12 +10,14 @@ import { LoadingView } from "@/components/ui/LoadingView";
 import { colors } from "@/constants/theme";
 import { useAuth } from "@/hooks/useAuth";
 import { queryClient } from "@/services/queryClient";
+import { installWebTheme } from "@/utils/webTheme";
 
 // react-native-screens defaults to disabled on web (screensEnabled() is only
 // true by default on iOS/Android/Windows). Without it, react-navigation's web
 // fallback for inactive tab/stack screens skips its `display: none` styling,
 // leaving them fully interactive and overlapping the active screen.
 enableScreens(true);
+installWebTheme();
 
 function RootNavigator() {
   const { user, isHydrated } = useAuth();

@@ -8,7 +8,7 @@ import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { TopBar } from '@/components/TopBar';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useCheckin, useTodayAttendance } from '@/hooks/useAttendance';
 import { useStudents } from '@/hooks/useStudents';
 import { formatDateTime } from '@/utils/format';
@@ -89,7 +89,7 @@ export function CheckinScreen({ role }: { role: Role }) {
         <EmptyState icon="people-outline" title="Nenhum aluno ativo encontrado" />
       )}
 
-      <Text style={styles.sectionLabel}>Check-ins de hoje ({today?.length ?? 0})</Text>
+      <Text style={styles.sectionLabel}>[Check-ins de hoje ({today?.length ?? 0})]</Text>
       {today && today.length > 0 ? (
         <View>
           {today.map((row) => (
@@ -133,9 +133,11 @@ const styles = StyleSheet.create({
     color: colors.danger,
   },
   sectionLabel: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
     marginTop: spacing.lg,
     marginBottom: spacing.xs,
   },

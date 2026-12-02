@@ -10,7 +10,7 @@ import { LoadingView } from '@/components/ui/LoadingView';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
 import { TopBar } from '@/components/TopBar';
-import { colors, fontSize, spacing } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
 import { useAuth } from '@/hooks/useAuth';
 import { usePhysicalProfiles, useProgressCheckins, useTechnicalProfiles } from '@/hooks/useProfiles';
 import { ProgressCheckinCard } from '@/components/FighterProgress';
@@ -75,7 +75,7 @@ export function StudentProfileScreen() {
         <Pressable onPress={handlePickPhoto}>
           <Avatar name={student.fullName} photoUrl={student.photoUrl} size={88} />
           <View style={styles.cameraBadge}>
-            <Ionicons name="camera" size={14} color={colors.white} />
+            <Ionicons name="camera-outline" size={13} color={colors.primary} />
           </View>
         </Pressable>
         <Text style={styles.name}>{student.fullName}</Text>
@@ -134,7 +134,7 @@ export function StudentProfileScreen() {
         </View>
       </Card>
 
-      <Text style={styles.sectionLabel}>Minha evolução</Text>
+      <Text style={styles.sectionLabel}>[Minha evolução]</Text>
       {progress?.[0] ? (
         <ProgressCheckinCard checkin={progress[0]} previous={progress[1]} />
       ) : (
@@ -143,7 +143,7 @@ export function StudentProfileScreen() {
         </Card>
       )}
 
-      <Text style={styles.sectionLabel}>Perfil físico</Text>
+      <Text style={styles.sectionLabel}>[Perfil físico]</Text>
       <Card>
         {latestPhysical ? (
           <>
@@ -155,7 +155,7 @@ export function StudentProfileScreen() {
         )}
       </Card>
 
-      <Text style={styles.sectionLabel}>Perfil técnico</Text>
+      <Text style={styles.sectionLabel}>[Perfil técnico]</Text>
       <Card>
         {latestTechnical ? (
           <>
@@ -174,6 +174,9 @@ export function StudentProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+  addressInput: {
+    minWidth: 0,
+  },
   content: {
     gap: spacing.md,
   },
@@ -189,11 +192,11 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: colors.background,
+    borderColor: colors.primaryBorder,
   },
   name: {
     color: colors.text,
@@ -228,9 +231,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   sectionLabel: {
-    color: colors.text,
-    fontSize: fontSize.md,
-    fontWeight: '700',
+    fontFamily: fonts.mono,
+    color: colors.primary,
+    fontSize: 12.5,
+    fontWeight: '500',
+    letterSpacing: tracking.label,
     marginTop: spacing.sm,
   },
   metric: {
