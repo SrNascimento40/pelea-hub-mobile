@@ -100,6 +100,7 @@ function InfoTab({ studentId }: { studentId: string }) {
         <InfoRow icon="mail-outline" label="Email" value={student.email} />
         <InfoRow icon="call-outline" label="Telefone" value={student.phone} />
         <InfoRow icon="calendar-outline" label="Nascimento" value={student.birthDate ? `${formatDate(student.birthDate)} · ${age(student.birthDate)} anos` : 'Não informado'} />
+        <InfoRow icon="time-outline" label="Horário de treino" value={student.scheduleName ?? 'Sem horário'} />
         <InfoRow icon="location-outline" label="Endereço" value={student.address || '—'} />
         <InfoRow icon="ribbon-outline" label="Matrícula" value={formatDate(student.enrollmentDate)} last />
       </Card>

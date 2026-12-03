@@ -1,21 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as rankingApi from '@/services/api/ranking';
 import { useAuth } from '@/hooks/useAuth';
+import { ScheduleFilterValue } from '@/types';
 
-export function useMonthlyRanking(month: number, year: number) {
+export function useMonthlyRanking(month: number, year: number, schedule: ScheduleFilterValue = 'all') {
   const { user } = useAuth();
   return useQuery({
-    queryKey: ['ranking', 'monthly', user?.academyId, month, year],
-    queryFn: () => rankingApi.monthlyRanking(user!, month, year),
+    queryKey: ['ranking', 'monthly', user?.academyId, month, year, schedule],
+    queryFn: () => rankingApi.monthlyRanking(user!, month, year, schedule),
     enabled: !!user,
   });
 }
 
-export function useOverallRanking() {
+export function useOverallRanking(schedule: ScheduleFilterValue = 'all') {
   const { user } = useAuth();
   return useQuery({
-    queryKey: ['ranking', 'overall', user?.academyId],
-    queryFn: () => rankingApi.overallRanking(user!),
+    queryKey: ['ranking', 'overall', user?.academyId, schedule],
+    queryFn: () => rankingApi.overallRanking(user!, schedule),
     enabled: !!user,
   });
 }

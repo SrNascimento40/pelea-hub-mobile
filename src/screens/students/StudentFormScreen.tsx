@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
+import { Chip } from '@/components/ui/Chip';
 import { Screen } from '@/components/ui/Screen';
 import { TextField } from '@/components/ui/TextField';
-import { colors, fontSize, spacing, tracking } from '@/constants/theme';
+import { colors, fonts, fontSize, spacing, tracking } from '@/constants/theme';
+import { useSchedules } from '@/hooks/useSchedules';
 import { useCreateStudent, useUpdateStudent } from '@/hooks/useStudents';
 import { Student } from '@/types';
 import { isoToBrDate, maskDate, maskPhone, parseBrDate } from '@/utils/masks';
@@ -25,6 +27,8 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
   const [passwordConfirm, setPasswordConfirm] = useState('');
   const [address, setAddress] = useState(student?.address ?? '');
   const [observations, setObservations] = useState(student?.observations ?? '');
+  const [scheduleId, setScheduleId] = useState<string | null>(student?.scheduleId ?? null);
+  const { data: schedules } = useSchedules();
   const [formError, setFormError] = useState('');
 
   const createMutation = useCreateStudent();
@@ -61,6 +65,7 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
           address: address.trim(),
           observations: observations.trim(),
           password,
+          scheduleId,
         });
         router.replace({ pathname: `${basePath}/students/[id]`, params: { id: created.id } });
       } else if (student) {
@@ -71,6 +76,7 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
           birthDate: birthIso,
           address: address.trim(),
           observations: observations.trim(),
+          scheduleId,
         });
         router.back();
       }
@@ -122,6 +128,23 @@ export function StudentFormScreen({ mode, basePath, student }: StudentFormScreen
             error={passwordConfirm && passwordConfirm !== password ? 'As senhas não conferem.' : undefined}
           />
         ) : null}
+        <View style={styles.field}>
+          <Text style={styles.fieldLabel}>Horário de treino</Text>
+          {schedules && schedules.length > 0 ? (
+            <View style={styles.chips}>
+              <Chip label="Sem horário" active={scheduleId === null} onPress={() => setScheduleId(null)} />
+              {schedules.map((s) => (
+                <Chip key={s.id} label={s.name} active={scheduleId === s.id} onPress={() => setScheduleId(s.id)} />
+              ))}
+            </View>
+          ) : (
+            <Pressable onPress={() => router.push(`${basePath}/students/schedules`)} accessibilityRole="link">
+              <Text style={styles.hint}>
+                Nenhum horário criado ainda. <Text style={styles.hintLink}>Criar horários</Text>
+              </Text>
+            </Pressable>
+          )}
+        </View>
         <TextField label="Endereço" value={address} onChangeText={setAddress} placeholder="Endereço completo" />
         <TextField
           label="Observações"
@@ -162,5 +185,29 @@ const styles = StyleSheet.create({
   error: {
     color: colors.danger,
     fontSize: fontSize.sm,
+  },
+  field: {
+    gap: spacing.sm,
+  },
+  fieldLabel: {
+    fontFamily: fonts.mono,
+    color: colors.textMuted,
+    fontSize: fontSize.xs,
+    fontWeight: '500',
+    textTransform: 'uppercase',
+    letterSpacing: tracking.label,
+  },
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  hint: {
+    color: colors.textMuted,
+    fontSize: fontSize.sm,
+  },
+  hintLink: {
+    color: colors.primary,
+    fontWeight: '600',
   },
 });

@@ -49,9 +49,24 @@ export interface Student {
   observations: string;
   enrollmentDate: string;
   status: StudentStatus;
+  /** Horário em que o aluno treina (opcional). */
+  scheduleId: string | null;
+  scheduleName: string | null;
   createdAt: string;
   updatedAt: string;
 }
+
+/** Horário de treino criado pela academia (ex.: "Seg/Qua/Sex 19h"). */
+export interface TrainingSchedule {
+  id: string;
+  academyId: string;
+  name: string;
+  studentCount: number;
+  createdAt: string;
+}
+
+/** Filtro por horário: "all" = todos, "none" = alunos sem horário, ou o id de um horário. */
+export type ScheduleFilterValue = 'all' | 'none' | string;
 
 export interface MonthlyFee {
   id: string;
@@ -104,6 +119,7 @@ export interface RankingRow {
   studentId: string;
   studentName: string;
   studentPhotoUrl: string | null;
+  scheduleId: string | null;
   points: number;
   position: number;
 }

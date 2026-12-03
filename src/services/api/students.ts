@@ -1,9 +1,10 @@
 import { apiClient } from '@/services/apiClient';
-import { Student, StudentStatus, User } from '@/types';
+import { ScheduleFilterValue, Student, StudentStatus, User } from '@/types';
 
 export interface StudentFilters {
   search?: string;
   status?: StudentStatus | 'all';
+  schedule?: ScheduleFilterValue;
 }
 
 export async function listStudents(_actingUser: User, filters: StudentFilters = {}): Promise<Student[]> {
@@ -29,6 +30,7 @@ export interface CreateStudentInput {
   address: string;
   observations: string;
   password: string;
+  scheduleId: string | null;
 }
 
 export async function createStudent(_actingUser: User, input: CreateStudentInput): Promise<Student> {
@@ -37,7 +39,7 @@ export async function createStudent(_actingUser: User, input: CreateStudentInput
 }
 
 export type UpdateStudentInput = Partial<
-  Pick<Student, 'fullName' | 'email' | 'phone' | 'birthDate' | 'address' | 'observations' | 'photoUrl'>
+  Pick<Student, 'fullName' | 'email' | 'phone' | 'birthDate' | 'address' | 'observations' | 'photoUrl' | 'scheduleId'>
 >;
 
 export async function updateStudent(_actingUser: User, studentId: string, input: UpdateStudentInput): Promise<Student> {

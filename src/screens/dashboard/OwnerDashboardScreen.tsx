@@ -15,6 +15,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useFinanceSummary, useOverdueFees } from '@/hooks/useFinance';
 import { useTodayAttendance } from '@/hooks/useAttendance';
 import { formatCurrency } from '@/utils/format';
+import { studentProfileRoute } from '@/utils/navigation';
 
 export function OwnerDashboardScreen() {
   const router = useRouter();
@@ -54,7 +55,12 @@ export function OwnerDashboardScreen() {
       {overdue && overdue.length > 0 ? (
         <Card>
           {overdue.slice(0, 5).map((entry) => (
-            <FeeRow key={entry.fee.id} fee={entry.fee} studentName={entry.studentName} />
+            <FeeRow
+              key={entry.fee.id}
+              fee={entry.fee}
+              studentName={entry.studentName}
+              onPress={() => router.push(studentProfileRoute('owner', entry.fee.studentId))}
+            />
           ))}
         </Card>
       ) : (

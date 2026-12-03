@@ -1,12 +1,20 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Avatar } from '@/components/ui/Avatar';
 import { colors, fonts, fontSize, radius, spacing } from '@/constants/theme';
 import { RankingRow } from '@/types';
 
 
-export function RankingListItem({ row, highlighted }: { row: RankingRow; highlighted?: boolean }) {
-  return (
+interface RankingListItemProps {
+  row: RankingRow;
+  highlighted?: boolean;
+  /** Abre o perfil do aluno (só para owner/treinador). */
+  onPress?: () => void;
+}
+
+export function RankingListItem({ row, highlighted, onPress }: RankingListItemProps) {
+  const content = (
     <View style={[styles.row, highlighted && styles.highlighted]}>
       <Text style={[styles.position, row.position <= 3 && styles.podium]}>{String(row.position).padStart(2, '0')}</Text>
       <Avatar name={row.studentName} photoUrl={row.studentPhotoUrl} size={38} />
@@ -14,7 +22,20 @@ export function RankingListItem({ row, highlighted }: { row: RankingRow; highlig
         {row.studentName}
       </Text>
       <Text style={styles.points}>{row.points} pts</Text>
+      {onPress ? <Ionicons name="chevron-forward" size={16} color={colors.textFaint} /> : null}
     </View>
+  );
+
+  if (!onPress) return content;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Abrir perfil de ${row.studentName}`}
+      style={({ pressed }) => pressed && styles.pressed}
+    >
+      {content}
+    </Pressable>
   );
 }
 
@@ -37,6 +58,9 @@ const styles = StyleSheet.create({
     color: colors.textFaint,
     fontSize: fontSize.sm,
     fontWeight: '600',
+  },
+  pressed: {
+    opacity: 0.6,
   },
   podium: {
     color: colors.primary,

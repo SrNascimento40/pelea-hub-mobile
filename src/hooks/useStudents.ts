@@ -37,6 +37,7 @@ export function useCreateStudent() {
     mutationFn: (input: studentsApi.CreateStudentInput) => studentsApi.createStudent(user!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
+      queryClient.invalidateQueries({ queryKey: ['schedules'] });
     },
   });
 }
@@ -49,6 +50,8 @@ export function useUpdateStudent(studentId: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['student', studentId] });
+      queryClient.invalidateQueries({ queryKey: ['schedules'] });
+      queryClient.invalidateQueries({ queryKey: ['ranking'] });
     },
   });
 }

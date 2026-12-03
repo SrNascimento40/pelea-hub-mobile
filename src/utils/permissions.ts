@@ -20,4 +20,5 @@ export const permissions = {
   sendNotifications: (role: UserRole) => is(role, 'owner', 'trainer'),
   configureAcademy: (role: UserRole) => is(role, 'owner'),
   manageTrainers: (role: UserRole) => is(role, 'owner'),
+  manageSchedules: (role: UserRole) => is(role, 'owner', 'trainer'),
 };

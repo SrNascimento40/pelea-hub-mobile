@@ -1,13 +1,18 @@
 import { apiClient } from '@/services/apiClient';
-import { RankingRow, User } from '@/types';
+import { RankingRow, ScheduleFilterValue, User } from '@/types';
 
-export async function monthlyRanking(_actingUser: User, month: number, year: number): Promise<RankingRow[]> {
-  const { data } = await apiClient.get('/ranking/monthly', { params: { month, year } });
+export async function monthlyRanking(
+  _actingUser: User,
+  month: number,
+  year: number,
+  schedule: ScheduleFilterValue = 'all'
+): Promise<RankingRow[]> {
+  const { data } = await apiClient.get('/ranking/monthly', { params: { month, year, schedule } });
   return data;
 }
 
-export async function overallRanking(_actingUser: User): Promise<RankingRow[]> {
-  const { data } = await apiClient.get('/ranking/overall');
+export async function overallRanking(_actingUser: User, schedule: ScheduleFilterValue = 'all'): Promise<RankingRow[]> {
+  const { data } = await apiClient.get('/ranking/overall', { params: { schedule } });
   return data;
 }
 

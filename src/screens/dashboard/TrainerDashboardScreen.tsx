@@ -17,6 +17,7 @@ import { useTodayAttendance } from '@/hooks/useAttendance';
 import { useOverallRanking } from '@/hooks/useRanking';
 import { useStudents } from '@/hooks/useStudents';
 import { formatDateTime } from '@/utils/format';
+import { studentProfileRoute } from '@/utils/navigation';
 
 export function TrainerDashboardScreen() {
   const router = useRouter();
@@ -45,6 +46,8 @@ export function TrainerDashboardScreen() {
               leading={<Avatar name={row.studentName} photoUrl={row.studentPhotoUrl} size={36} />}
               title={row.studentName}
               subtitle={formatDateTime(row.log.checkedInAt)}
+              onPress={() => router.push(studentProfileRoute('trainer', row.log.studentId))}
+              showChevron
             />
           ))}
         </Card>
@@ -56,7 +59,11 @@ export function TrainerDashboardScreen() {
       {ranking && ranking.length > 0 ? (
         <Card>
           {ranking.slice(0, 3).map((row) => (
-            <RankingListItem key={row.studentId} row={row} />
+            <RankingListItem
+              key={row.studentId}
+              row={row}
+              onPress={() => router.push(studentProfileRoute('trainer', row.studentId))}
+            />
           ))}
         </Card>
       ) : null}
